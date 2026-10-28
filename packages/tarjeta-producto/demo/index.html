@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-tarjeta-producto</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 2rem 1rem;
+        font-family: system-ui, sans-serif;
+        background: #f9fafb;
+      }
+      .rejilla {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1rem;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .tema-alterno {
+        --lr-color-primario: #0f766e;
+        --lr-radio: 0.25rem;
+      }
+      .etiqueta {
+        background: #dc2626;
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.125rem 0.5rem;
+        border-radius: 999px;
+      }
+      pre {
+        max-width: 960px;
+        margin: 1.5rem auto 0;
+      }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <div class="rejilla">
+      <lr-tarjeta-producto
+        id-producto="cafe-250"
+        nombre="Café de Chiapas 250 g"
+        precio="189"
+        imagen="https://picsum.photos/seed/cafe/400"
+        href="#cafe"
+      ></lr-tarjeta-producto>
+
+      <lr-tarjeta-producto
+        id-producto="taza"
+        nombre="Taza de barro"
+        precio="149"
+        precio-antes="199"
+        imagen="https://picsum.photos/seed/taza/400"
+      >
+        <span slot="etiqueta" class="etiqueta">Oferta</span>
+      </lr-tarjeta-producto>
+
+      <lr-tarjeta-producto
+        id-producto="prensa"
+        nombre="Prensa francesa"
+        precio="650"
+        imagen="https://picsum.photos/seed/prensa/400"
+        agotado
+      ></lr-tarjeta-producto>
+
+      <lr-tarjeta-producto
+        class="tema-alterno"
+        id-producto="molino"
+        nombre="Molino manual (tema alterno)"
+        precio="899"
+        imagen="https://picsum.photos/seed/molino/400"
+        texto-boton="Lo quiero"
+      ></lr-tarjeta-producto>
+    </div>
+    <pre id="registro">Eventos: (toca un botón)</pre>
+  </body>
+</html>
