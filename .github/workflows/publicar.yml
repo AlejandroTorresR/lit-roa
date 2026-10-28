@@ -1,0 +1,36 @@
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      # Si hay changesets pendientes, abre o actualiza el PR "Publicar versiones".
+      # Si no hay (o sea, se acaba de hacer merge de ese PR), publica en npm
+      # los paquetes cuya versión todavía no existe allá.
+      - uses: changesets/action@v1
+        with:
+          version: npm run versionar
+          publish: npm run publicar
+          title: Publicar versiones
+          commit: 'chore: publicar versiones'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -1,0 +1,7 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/base" },
+    { "path": "packages/tarjeta-producto" }
+  ]
+}

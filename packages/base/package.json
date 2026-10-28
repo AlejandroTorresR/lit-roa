@@ -1,0 +1,26 @@
+{
+  "name": "@lit-roa/base",
+  "version": "0.1.0",
+  "description": "Tokens de diseño, estilos y utilidades compartidas por los componentes.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
+  },
+  "license": "MIT"
+}

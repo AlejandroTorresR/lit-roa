@@ -1,0 +1,24 @@
+{
+  "name": "lit-roa",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "limpiar": "tsc -b --clean",
+    "nuevo": "node scripts/nuevo-componente.mjs",
+    "cambio": "changeset",
+    "versionar": "changeset version && npm install --package-lock-only",
+    "publicar": "npm run build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.7",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
