@@ -100,6 +100,9 @@ export class LrTarjetaProducto extends LitElement {
         outline: 2px solid var(--_color-primario);
         outline-offset: 2px;
       }
+      .hidden {
+        display: none;
+      }
     `,
   ];
 
@@ -122,7 +125,7 @@ export class LrTarjetaProducto extends LitElement {
 
   @property({ type: Boolean, reflect: true }) agotado = false;
 
-  @property({ attribute: 'texto-boton' }) textoBoton = 'Agregar al carrito';
+  @property({ attribute: 'texto-boton' }) textoBoton = '';
 
   override render() {
     const titulo = this.href ? html`<a href=${this.href}>${this.nombre}</a>` : this.nombre;
@@ -141,7 +144,7 @@ export class LrTarjetaProducto extends LitElement {
               ? html`<span class="antes">${formatearPrecio(this.precioAntes!, this.moneda)}</span>`
               : nothing}
           </div>
-          <button ?disabled=${this.agotado} @click=${this.agregar}>
+          <button ?disabled=${this.agotado} @click=${this.agregar} class="${this.textoBoton ? '' : 'hidden'}">
             ${this.agotado ? 'Agotado' : this.textoBoton}
           </button>
         </div>
