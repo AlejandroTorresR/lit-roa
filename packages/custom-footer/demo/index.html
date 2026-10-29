@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-custom-footer</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, sans-serif;
+        background: #f4f1ec;
+      }
+      main {
+        min-height: 40vh;
+        display: grid;
+        place-items: center;
+        color: #78716c;
+      }
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        padding: 0 1rem;
+      }
+      lr-custom-footer {
+        --lr-color-primario: #d97706;
+      }
+      .boletin {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 1.5rem;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.5rem 1.75rem;
+        border: 1px solid #3a3431;
+        border-radius: 14px;
+        background: rgb(255 255 255 / 0.04);
+        color: #e7e5e4;
+      }
+      .boletin h3 {
+        margin: 0 0 0.25rem;
+        font-size: 1.0625rem;
+        color: #fff;
+      }
+      .boletin p {
+        margin: 0;
+        color: #a8a29e;
+      }
+      .boletin form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        flex: 1 1 320px;
+        max-width: 400px;
+      }
+      .boletin input {
+        flex: 1 1 200px;
+        padding: 0.7rem 0.9rem;
+        border-radius: 9px;
+        border: 1px solid #3a3431;
+        background: #1c1917;
+        color: #e7e5e4;
+        font: inherit;
+      }
+      .boletin button {
+        flex: 1 0 auto;
+        padding: 0.7rem 1.1rem;
+        border: 0;
+        border-radius: 9px;
+        background: #d97706;
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <main><pre id="registro">Toca un enlace del footer…</pre></main>
+
+    <lr-custom-footer
+      nombre="Café La Roa"
+      logo="./logo.svg"
+      descripcion="Café de especialidad de Chiapas, tostado cada semana en Puebla."
+    >
+      <div slot="boletin" class="boletin">
+        <div>
+          <h3>Recibe nuestras novedades</h3>
+          <p>Ofertas y eventos una vez al mes.</p>
+        </div>
+        <form onsubmit="return false">
+          <input type="email" placeholder="tu@correo.com" aria-label="Correo" />
+          <button>Suscribirme</button>
+        </form>
+      </div>
+    </lr-custom-footer>
+  </body>
+</html>

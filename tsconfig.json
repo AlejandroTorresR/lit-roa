@@ -9,6 +9,9 @@
     },
     {
       "path": "packages/custom-header"
+    },
+    {
+      "path": "packages/custom-footer"
     }
   ]
 }
