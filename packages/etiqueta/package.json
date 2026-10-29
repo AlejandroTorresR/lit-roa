@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/etiqueta",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Etiqueta corta (badge) para Nuevo, Oferta, Agotado, etc.",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,7 +23,7 @@
     "build": "tsc -b"
   },
   "dependencies": {
-    "@lit-roa/base": "^0.3.0",
+    "@lit-roa/base": "^0.4.0",
     "lit": "^3.3.3"
   },
   "license": "MIT"
