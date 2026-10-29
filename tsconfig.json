@@ -1,7 +1,14 @@
 {
   "files": [],
   "references": [
-    { "path": "packages/base" },
-    { "path": "packages/tarjeta-producto" }
+    {
+      "path": "packages/base"
+    },
+    {
+      "path": "packages/tarjeta-producto"
+    },
+    {
+      "path": "packages/custom-header"
+    }
   ]
 }

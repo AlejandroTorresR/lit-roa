@@ -22,5 +22,8 @@
   "dependencies": {
     "lit": "^3.3.3"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@tabler/icons": "^3.50.0"
+  }
 }
