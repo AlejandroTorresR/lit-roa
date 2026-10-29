@@ -1,5 +1,12 @@
 # @lit-roa/tarjeta-producto
 
+## 0.1.6
+
+### Patch Changes
+
+- Updated dependencies [33554d5]
+  - @lit-roa/base@0.6.0
+
 ## 0.1.5
 
 ### Patch Changes

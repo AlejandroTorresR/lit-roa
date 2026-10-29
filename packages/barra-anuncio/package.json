@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/barra-anuncio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Barra de anuncios arriba del sitio que rota y se puede cerrar.",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,7 +23,7 @@
     "build": "tsc -b"
   },
   "dependencies": {
-    "@lit-roa/base": "^0.5.0",
+    "@lit-roa/base": "^0.6.0",
     "lit": "^3.3.3"
   },
   "license": "MIT"
