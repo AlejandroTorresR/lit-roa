@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-pestanas</title>
+    <style>
+      body { margin: 0; padding: 2rem 1rem; font-family: Inter, system-ui, sans-serif; background: #f9fafb; color: #111827; }
+      main { max-width: 1100px; margin: 0 auto; display: grid; gap: 2rem; }
+      section { display: grid; gap: 0.75rem; }
+      h2 { margin: 0; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+      .tarjeta { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem 1.25rem; }
+      pre { margin: 0; padding: 0.75rem; background: #111827; color: #e5e7eb; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8125rem; min-height: 1.2em; }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section class="tarjeta">
+        <h2>Automático (se vuelve acordeón si mide menos de 600 px)</h2>
+        <lr-pestanas id="auto">
+          <lr-panel titulo="Descripción"><p style="margin:0">Café de altura cultivado a 1,400 m en la sierra de Chiapas. Notas a chocolate y nuez.</p></lr-panel>
+          <lr-panel titulo="Preparación"><ul style="margin:0"><li>Prensa francesa: 4 min</li><li>V60: 2:30 min</li></ul></lr-panel>
+          <lr-panel titulo="Envíos y devoluciones"><p style="margin:0">Envío gratis desde $999. Tienes 30 días para devolverlo.</p></lr-panel>
+        </lr-pestanas>
+      </section>
+      <section class="tarjeta" style="max-width: 420px">
+        <h2>Acordeón con varias abiertas</h2>
+        <lr-pestanas modo="acordeon" multiples>
+          <lr-panel titulo="Descripción"><p style="margin:0">Café de altura cultivado a 1,400 m en la sierra de Chiapas. Notas a chocolate y nuez.</p></lr-panel>
+          <lr-panel titulo="Preparación"><ul style="margin:0"><li>Prensa francesa: 4 min</li><li>V60: 2:30 min</li></ul></lr-panel>
+          <lr-panel titulo="Envíos y devoluciones"><p style="margin:0">Envío gratis desde $999. Tienes 30 días para devolverlo.</p></lr-panel>
+        </lr-pestanas>
+      </section>
+      <pre id="registro">Eventos…</pre>
+    </main>
+  </body>
+</html>

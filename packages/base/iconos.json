@@ -26,6 +26,8 @@
   "minus",
   "phone",
   "photo",
+  "player-pause",
+  "player-play",
   "plus",
   "search",
   "shopping-bag",
@@ -35,6 +37,7 @@
   "star:filled",
   "tag",
   "trash",
+  "truck",
   "user",
   "x",
   "zoom-in"
