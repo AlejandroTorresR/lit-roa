@@ -9,6 +9,7 @@
     "build": "tsc -b",
     "limpiar": "tsc -b --clean",
     "nuevo": "node scripts/nuevo-componente.mjs",
+    "iconos": "node scripts/iconos.mjs",
     "cambio": "changeset",
     "versionar": "changeset version && npm install --package-lock-only",
     "publicar": "npm run build && changeset publish"
