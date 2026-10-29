@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/grilla-productos",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Grilla responsive de productos con esqueletos de carga.",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,11 +23,11 @@
     "build": "tsc -b"
   },
   "dependencies": {
-    "@lit-roa/base": "^0.5.0",
+    "@lit-roa/base": "^0.6.0",
     "lit": "^3.3.3"
   },
   "license": "MIT",
   "devDependencies": {
-    "@lit-roa/tarjeta-producto": "^0.1.5"
+    "@lit-roa/tarjeta-producto": "^0.1.6"
   }
 }

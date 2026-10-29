@@ -1,5 +1,11 @@
 # @lit-roa/base
 
+## 0.6.0
+
+### Minor Changes
+
+- 33554d5: Agrega íconos de pausa, reproducir y camión para los componentes de contenido.
+
 ## 0.5.0
 
 ### Minor Changes
