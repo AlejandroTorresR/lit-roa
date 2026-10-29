@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-resumen-pedido</title>
+    <style>
+      body { margin: 0; padding: 2rem 1rem; font-family: Inter, system-ui, sans-serif; background: #f9fafb; color: #111827; }
+      main { max-width: 760px; margin: 0 auto; display: grid; gap: 2rem; }
+      section { display: grid; gap: 0.75rem; }
+      h2 { margin: 0; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+      .fila { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+      .tarjeta { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 0 1rem; }
+      .barra { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; font-weight: 700; }
+      pre { margin: 0; padding: 0.75rem; background: #111827; color: #e5e7eb; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8125rem; min-height: 1.2em; }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h2>Carrito, con cupón (prueba CAFE10)</h2>
+        <lr-resumen-pedido id="resumen" subtotal="527" piezas="3" con-cupon>
+          <lr-boton slot="acciones" bloque tamano="grande">Ir a pagar</lr-boton>
+          <lr-boton slot="acciones" bloque variante="texto">Seguir comprando</lr-boton>
+          <span slot="nota">Precios con IVA incluido.</span>
+        </lr-resumen-pedido>
+      </section>
+      <section>
+        <h2>Checkout, con envío gratis y cargos</h2>
+        <lr-resumen-pedido subtotal="1250" envio="0" descuento="125" cupon-aplicado="BIENVENIDA" cargos='[{"concepto":"Propina","monto":50}]' mostrar-moneda></lr-resumen-pedido>
+      </section>
+      <pre id="registro">Eventos…</pre>
+    </main>
+  </body>
+</html>
