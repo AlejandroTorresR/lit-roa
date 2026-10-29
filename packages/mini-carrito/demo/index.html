@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-mini-carrito</title>
+    <style>
+      body { margin: 0; padding: 2rem 1rem; font-family: Inter, system-ui, sans-serif; background: #f9fafb; color: #111827; }
+      main { max-width: 760px; margin: 0 auto; display: grid; gap: 2rem; }
+      section { display: grid; gap: 0.75rem; }
+      h2 { margin: 0; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+      .fila { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+      .tarjeta { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 0 1rem; }
+      .barra { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; font-weight: 700; }
+      pre { margin: 0; padding: 0.75rem; background: #111827; color: #e5e7eb; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8125rem; min-height: 1.2em; }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h2>En el header del sitio</h2>
+        <div class="barra">
+          <span>Café La Roa</span>
+          <lr-mini-carrito id="carrito" cantidad="3">
+            <lr-linea-carrito compacta id-producto="cafe" nombre="Café de Chiapas 250 g" variante="Molido" precio="189" cantidad="2" imagen="https://picsum.photos/seed/cafe/200"></lr-linea-carrito>
+            <lr-linea-carrito compacta id-producto="taza" nombre="Taza de barro" variante="Terracota" precio="149" imagen="https://picsum.photos/seed/taza/200"></lr-linea-carrito>
+            <div slot="pie">
+              <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:.75rem"><span>Subtotal</span><span id="subtotal">$527.00</span></div>
+              <lr-boton bloque tamano="grande">Ir a pagar</lr-boton>
+            </div>
+          </lr-mini-carrito>
+        </div>
+      </section>
+      <section>
+        <h2>Agregar productos</h2>
+        <div class="fila">
+          <lr-boton id="agregar">Agregar otra taza</lr-boton>
+          <lr-boton id="vaciar" variante="secundario">Vaciar carrito</lr-boton>
+        </div>
+      </section>
+      <pre id="registro">Eventos…</pre>
+    </main>
+  </body>
+</html>

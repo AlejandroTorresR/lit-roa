@@ -30,6 +30,21 @@
     },
     {
       "path": "packages/calificacion"
+    },
+    {
+      "path": "packages/cantidad"
+    },
+    {
+      "path": "packages/mini-carrito"
+    },
+    {
+      "path": "packages/linea-carrito"
+    },
+    {
+      "path": "packages/resumen-pedido"
+    },
+    {
+      "path": "packages/pasos"
     }
   ]
 }
