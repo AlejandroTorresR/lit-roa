@@ -1,4 +1,5 @@
 [
+  "adjustments-horizontal",
   "alert-circle",
   "alert-triangle",
   "brand-facebook",
@@ -12,6 +13,8 @@
   "brand-youtube",
   "check",
   "chevron-down",
+  "chevron-left",
+  "chevron-right",
   "circle-check",
   "clock",
   "eye",
@@ -22,7 +25,9 @@
   "menu-2",
   "minus",
   "phone",
+  "photo",
   "plus",
+  "search",
   "shopping-bag",
   "shopping-cart",
   "star",
@@ -31,5 +36,6 @@
   "tag",
   "trash",
   "user",
-  "x"
+  "x",
+  "zoom-in"
 ]

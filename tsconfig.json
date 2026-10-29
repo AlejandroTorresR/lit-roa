@@ -45,6 +45,27 @@
     },
     {
       "path": "packages/pasos"
+    },
+    {
+      "path": "packages/grilla-productos"
+    },
+    {
+      "path": "packages/galeria"
+    },
+    {
+      "path": "packages/variantes"
+    },
+    {
+      "path": "packages/precio"
+    },
+    {
+      "path": "packages/filtros"
+    },
+    {
+      "path": "packages/buscador"
+    },
+    {
+      "path": "packages/paginacion"
     }
   ]
 }
