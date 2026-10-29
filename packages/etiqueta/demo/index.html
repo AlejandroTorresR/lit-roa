@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-etiqueta</title>
+    <style>
+      body { margin: 0; padding: 2rem 1rem; font-family: Inter, system-ui, sans-serif; background: #f9fafb; color: #111827; }
+      main { max-width: 760px; margin: 0 auto; display: grid; gap: 2rem; }
+      section { display: grid; gap: 0.75rem; }
+      h2 { margin: 0; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+      .fila { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+      pre { margin: 0; padding: 0.75rem; background: #111827; color: #e5e7eb; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8125rem; min-height: 1.2em; }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h2>Suaves</h2>
+        <div class="fila">
+          <lr-etiqueta>Neutral</lr-etiqueta>
+          <lr-etiqueta variante="primario">Nuevo</lr-etiqueta>
+          <lr-etiqueta variante="exito" punto>Disponible</lr-etiqueta>
+          <lr-etiqueta variante="aviso">Pocas piezas</lr-etiqueta>
+          <lr-etiqueta variante="peligro">Agotado</lr-etiqueta>
+          <lr-etiqueta variante="info">Envío gratis</lr-etiqueta>
+        </div>
+      </section>
+      <section>
+        <h2>Sólidas, cuadradas y grandes</h2>
+        <div class="fila">
+          <lr-etiqueta solida variante="peligro">-20%</lr-etiqueta>
+          <lr-etiqueta solida variante="primario">Oferta</lr-etiqueta>
+          <lr-etiqueta solida variante="neutral" cuadrada>Preventa</lr-etiqueta>
+          <lr-etiqueta tamano="grande" variante="exito" punto>Pedido entregado</lr-etiqueta>
+        </div>
+      </section>
+      <pre id="registro">Eventos…</pre>
+    </main>
+  </body>
+</html>

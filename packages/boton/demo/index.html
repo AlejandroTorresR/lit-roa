@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-boton</title>
+    <style>
+      body { margin: 0; padding: 2rem 1rem; font-family: Inter, system-ui, sans-serif; background: #f9fafb; color: #111827; }
+      main { max-width: 760px; margin: 0 auto; display: grid; gap: 2rem; }
+      section { display: grid; gap: 0.75rem; }
+      h2 { margin: 0; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+      .fila { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+      pre { margin: 0; padding: 0.75rem; background: #111827; color: #e5e7eb; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8125rem; min-height: 1.2em; }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h2>Variantes</h2>
+        <div class="fila">
+          <lr-boton>Agregar al carrito</lr-boton>
+          <lr-boton variante="secundario">Seguir comprando</lr-boton>
+          <lr-boton variante="contorno">Ver detalles</lr-boton>
+          <lr-boton variante="texto">Cancelar</lr-boton>
+          <lr-boton variante="peligro">Eliminar</lr-boton>
+        </div>
+      </section>
+      <section>
+        <h2>Tamaños, estados y liga</h2>
+        <div class="fila">
+          <lr-boton tamano="chico">Chico</lr-boton>
+          <lr-boton>Mediano</lr-boton>
+          <lr-boton tamano="grande">Grande</lr-boton>
+          <lr-boton deshabilitado>Deshabilitado</lr-boton>
+          <lr-boton cargando>Pagando…</lr-boton>
+          <lr-boton href="#liga" variante="contorno">Soy una liga</lr-boton>
+        </div>
+      </section>
+      <section>
+        <h2>Bloque y enviar formulario</h2>
+        <form id="formulario">
+          <input name="correo" value="hola@cafelaroa.mx" style="padding:.6rem;margin-bottom:.75rem;width:100%;box-sizing:border-box" />
+          <lr-boton tipo="submit" bloque tamano="grande">Enviar formulario</lr-boton>
+        </form>
+      </section>
+      <pre id="registro">Eventos…</pre>
+    </main>
+  </body>
+</html>
