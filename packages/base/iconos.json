@@ -1,4 +1,6 @@
 [
+  "alert-circle",
+  "alert-triangle",
   "brand-facebook",
   "brand-instagram",
   "brand-linkedin",
@@ -9,12 +11,19 @@
   "brand-x",
   "brand-youtube",
   "chevron-down",
+  "circle-check",
   "clock",
+  "eye",
+  "eye-off",
+  "info-circle",
   "mail",
   "map-pin",
   "menu-2",
   "phone",
   "shopping-cart",
+  "star",
+  "star-half:filled",
+  "star:filled",
   "user",
   "x"
 ]

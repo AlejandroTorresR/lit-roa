@@ -12,6 +12,24 @@
     },
     {
       "path": "packages/custom-footer"
+    },
+    {
+      "path": "packages/boton"
+    },
+    {
+      "path": "packages/etiqueta"
+    },
+    {
+      "path": "packages/modal"
+    },
+    {
+      "path": "packages/avisos"
+    },
+    {
+      "path": "packages/campo"
+    },
+    {
+      "path": "packages/calificacion"
     }
   ]
 }

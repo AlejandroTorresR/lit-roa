@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-modal</title>
+    <style>
+      body { margin: 0; padding: 2rem 1rem; font-family: Inter, system-ui, sans-serif; background: #f9fafb; color: #111827; }
+      main { max-width: 760px; margin: 0 auto; display: grid; gap: 2rem; }
+      section { display: grid; gap: 0.75rem; }
+      h2 { margin: 0; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+      .fila { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+      pre { margin: 0; padding: 0.75rem; background: #111827; color: #e5e7eb; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8125rem; min-height: 1.2em; }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h2>Abrir modales</h2>
+        <div class="fila">
+          <lr-boton id="abrir-terminos">Términos y condiciones</lr-boton>
+          <lr-boton id="abrir-confirmar" variante="contorno">Confirmar eliminación</lr-boton>
+        </div>
+      </section>
+      <lr-modal id="terminos" titulo="Términos y condiciones" tamano="grande">
+        <p>Al comprar en Café La Roa aceptas estas condiciones. Los pedidos se envían en 2 a 5 días hábiles.</p>
+        <p>Puedes devolver productos sin abrir dentro de los 30 días posteriores a la entrega.</p>
+        <lr-boton slot="pie" id="aceptar">Aceptar</lr-boton>
+      </lr-modal>
+      <lr-modal id="confirmar" titulo="¿Quitar este producto?" tamano="chico" sin-cerrar-fondo>
+        <p>Se quitará «Café de Chiapas 250 g» de tu carrito.</p>
+        <lr-boton slot="pie" id="no" variante="secundario">Cancelar</lr-boton>
+        <lr-boton slot="pie" id="si" variante="peligro">Quitar</lr-boton>
+      </lr-modal>
+      <pre id="registro">Eventos…</pre>
+    </main>
+  </body>
+</html>
