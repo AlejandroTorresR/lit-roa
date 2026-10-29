@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-carrusel</title>
+    <style>
+      body { margin: 0; padding: 2rem 1rem; font-family: Inter, system-ui, sans-serif; background: #f9fafb; color: #111827; }
+      main { max-width: 1100px; margin: 0 auto; display: grid; gap: 2rem; }
+      section { display: grid; gap: 0.75rem; }
+      h2 { margin: 0; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+      .tarjeta { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem 1.25rem; }
+      pre { margin: 0; padding: 0.75rem; background: #111827; color: #e5e7eb; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8125rem; min-height: 1.2em; }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h2>Banners con puntos encima</h2>
+        <lr-carrusel puntos-encima intervalo="5000">
+          <lr-banner prioritario imagen="https://picsum.photos/id/431/1600/700" antetitulo="Nueva cosecha" titulo="Café de altura de Chiapas" boton="Comprar" href="/cafe"></lr-banner>
+          <lr-banner imagen="https://picsum.photos/id/1060/1600/700" alineacion="centro" titulo="Envío gratis desde $999" boton="Ver promociones" href="/promos"></lr-banner>
+          <lr-banner imagen="https://picsum.photos/id/766/1600/700" titulo="Métodos de preparación" texto="Prensa, V60 y moka." boton="Ver accesorios" href="/accesorios"></lr-banner>
+        </lr-carrusel>
+      </section>
+      <section>
+        <h2>Varias por vista (4, y 2 en celular), sin autoavance</h2>
+        <lr-carrusel por-vista="4" por-vista-celular="2" intervalo="0" etiqueta="Más vendidos" style="--lr-carrusel-espacio: 1rem">
+          <div class="tarjeta">Producto 1</div><div class="tarjeta">Producto 2</div><div class="tarjeta">Producto 3</div>
+          <div class="tarjeta">Producto 4</div><div class="tarjeta">Producto 5</div><div class="tarjeta">Producto 6</div>
+        </lr-carrusel>
+      </section>
+      <pre id="registro">Eventos…</pre>
+    </main>
+  </body>
+</html>

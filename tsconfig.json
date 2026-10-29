@@ -66,6 +66,21 @@
     },
     {
       "path": "packages/paginacion"
+    },
+    {
+      "path": "packages/banner"
+    },
+    {
+      "path": "packages/carrusel"
+    },
+    {
+      "path": "packages/barra-anuncio"
+    },
+    {
+      "path": "packages/migas"
+    },
+    {
+      "path": "packages/pestanas"
     }
   ]
 }

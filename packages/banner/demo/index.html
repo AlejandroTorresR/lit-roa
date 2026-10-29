@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-banner</title>
+    <style>
+      body { margin: 0; padding: 2rem 1rem; font-family: Inter, system-ui, sans-serif; background: #f9fafb; color: #111827; }
+      main { max-width: 1100px; margin: 0 auto; display: grid; gap: 2rem; }
+      section { display: grid; gap: 0.75rem; }
+      h2 { margin: 0; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+      .tarjeta { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem 1.25rem; }
+      pre { margin: 0; padding: 0.75rem; background: #111827; color: #e5e7eb; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8125rem; min-height: 1.2em; }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h2>Alineado a la izquierda (prioritario)</h2>
+        <lr-banner prioritario imagen="https://picsum.photos/id/431/1600/700" imagen-celular="https://picsum.photos/id/431/700/900" antetitulo="Nueva cosecha" titulo="Café de altura de Chiapas" texto="Tostado cada semana y enviado a todo México." boton="Comprar ahora" href="/productos/cafe" id-banner="cosecha"></lr-banner>
+      </section>
+      <section>
+        <h2>Centrado</h2>
+        <lr-banner alineacion="centro" imagen="https://picsum.photos/id/1060/1600/700" titulo="Envío gratis desde $999" texto="Solo este fin de semana." boton="Ver promociones" href="/promos" style="--lr-banner-alto: 18rem"></lr-banner>
+      </section>
+      <section>
+        <h2>Sin imagen, a la derecha</h2>
+        <lr-banner alineacion="derecha" titulo="Regala café" texto="Tarjetas de regalo desde $300." boton="Elegir tarjeta" href="/regalo" style="--lr-banner-alto: 14rem; --lr-banner-fondo: #7c2d12"></lr-banner>
+      </section>
+      <pre id="registro">Eventos…</pre>
+    </main>
+  </body>
+</html>
