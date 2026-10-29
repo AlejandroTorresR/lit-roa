@@ -1,5 +1,11 @@
 # @lit-roa/base
 
+## 0.3.0
+
+### Minor Changes
+
+- 88a67f5: Agrega íconos de estrellas, ojo (mostrar/ocultar), alertas y confirmación para los componentes de la tanda 1.
+
 ## 0.2.0
 
 ### Minor Changes

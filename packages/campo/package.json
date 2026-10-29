@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/campo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Campo de formulario con etiqueta, ayuda y errores que participa en form.",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,11 +23,11 @@
     "build": "tsc -b"
   },
   "dependencies": {
-    "@lit-roa/base": "^0.2.0",
+    "@lit-roa/base": "^0.3.0",
     "lit": "^3.3.3"
   },
   "license": "MIT",
   "devDependencies": {
-    "@lit-roa/boton": "^0.1.0"
+    "@lit-roa/boton": "^0.1.1"
   }
 }
