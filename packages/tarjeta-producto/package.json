@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/tarjeta-producto",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Tarjeta de producto con imagen, nombre, precio y botón para agregar al carrito.",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,7 +23,7 @@
     "build": "tsc -b"
   },
   "dependencies": {
-    "@lit-roa/base": "^0.4.0",
+    "@lit-roa/base": "^0.5.0",
     "lit": "^3.3.3"
   },
   "license": "MIT"

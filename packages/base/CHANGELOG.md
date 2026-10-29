@@ -1,5 +1,11 @@
 # @lit-roa/base
 
+## 0.5.0
+
+### Minor Changes
+
+- 26ab3da: Agrega íconos de flechas, lupa, zoom, filtros y foto para los componentes del catálogo.
+
 ## 0.4.0
 
 ### Minor Changes
