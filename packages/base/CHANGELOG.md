@@ -1,5 +1,11 @@
 # @lit-roa/base
 
+## 0.4.0
+
+### Minor Changes
+
+- 55df189: Agrega íconos de más, menos, bote de basura, bolsa de compras, palomita y etiqueta para los componentes de compra.
+
 ## 0.3.0
 
 ### Minor Changes
