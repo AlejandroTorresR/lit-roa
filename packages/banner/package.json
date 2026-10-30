@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/banner",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Banner principal con imagen para celular, título y botón.",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,7 +23,7 @@
     "build": "tsc -b"
   },
   "dependencies": {
-    "@lit-roa/base": "^0.6.0",
+    "@lit-roa/base": "^0.7.0",
     "lit": "^3.3.3"
   },
   "license": "MIT"

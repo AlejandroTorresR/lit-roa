@@ -1,5 +1,11 @@
 # @lit-roa/base
 
+## 0.7.0
+
+### Minor Changes
+
+- e53a559: Agrega íconos de calendario, paquete y recibo para los componentes de cuenta, pedidos y reservas.
+
 ## 0.6.0
 
 ### Minor Changes

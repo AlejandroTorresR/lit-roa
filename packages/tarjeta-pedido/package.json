@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/tarjeta-pedido",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Tarjeta de pedido con estado, fecha, resumen y total para \"Mis pedidos\".",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,8 +23,8 @@
     "build": "tsc -b"
   },
   "dependencies": {
-    "@lit-roa/base": "^0.6.0",
-    "@lit-roa/etiqueta": "^0.1.4",
+    "@lit-roa/base": "^0.7.0",
+    "@lit-roa/etiqueta": "^0.1.5",
     "lit": "^3.3.3"
   },
   "license": "MIT"

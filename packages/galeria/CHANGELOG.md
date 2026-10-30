@@ -1,5 +1,12 @@
 # @lit-roa/galeria
 
+## 0.1.3
+
+### Patch Changes
+
+- Updated dependencies [e53a559]
+  - @lit-roa/base@0.7.0
+
 ## 0.1.2
 
 ### Patch Changes

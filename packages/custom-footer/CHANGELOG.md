@@ -1,5 +1,12 @@
 # @lit-roa/custom-footer
 
+## 0.1.6
+
+### Patch Changes
+
+- Updated dependencies [e53a559]
+  - @lit-roa/base@0.7.0
+
 ## 0.1.5
 
 ### Patch Changes

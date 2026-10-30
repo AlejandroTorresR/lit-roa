@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/codigo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Campo para códigos de un solo uso de 6 dígitos, con una caja por dígito.",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,7 +23,7 @@
     "build": "tsc -b"
   },
   "dependencies": {
-    "@lit-roa/base": "^0.6.0",
+    "@lit-roa/base": "^0.7.0",
     "lit": "^3.3.3"
   },
   "license": "MIT"
