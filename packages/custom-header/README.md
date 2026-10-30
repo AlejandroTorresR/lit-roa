@@ -1,18 +1,74 @@
 # @lit-roa/custom-header
 
-TODO: describe el componente.
+Encabezado de la tienda: logo, ligas con submenús o mega menú, buscador,
+cuenta y carrito. En pantallas angostas cambia a menú lateral, y puede
+quedarse pegado arriba y hacerse más bajo al hacer scroll.
+
+Las ligas, el logo, la cuenta y el carrito no navegan solos: emiten eventos
+y el sitio decide qué hacer (ctrl/cmd + clic sí abre la liga en otra pestaña).
 
 ```bash
 npm install @lit-roa/custom-header
 ```
 
-```ts
-import '@lit-roa/custom-header';
+```html
+<lr-custom-header nombre="Café Roa" logo="/logo.svg" piezas="3" pegajoso ocultar-al-bajar>
+  <lr-barra-anuncio slot="anuncio" texto="Envío gratis desde $999"></lr-barra-anuncio>
+</lr-custom-header>
 ```
 
-```html
-<lr-custom-header></lr-custom-header>
+```ts
+header.ligas = [
+  { texto: 'Inicio', href: '/' },
+  {
+    texto: 'Café',
+    href: '/cafe',
+    columnas: [
+      { titulo: 'Por tipo', ligas: [{ texto: 'Grano entero', href: '/cafe/grano' }] },
+      { titulo: 'Por origen', ligas: [{ texto: 'Chiapas', href: '/cafe/chiapas' }] },
+    ],
+    promo: { titulo: 'Nueva cosecha', texto: 'Tueste medio', imagen: '/img/promo.jpg', href: '/cafe/chiapas' },
+  },
+  { texto: 'Accesorios', hijos: [{ texto: 'Molinos', href: '/accesorios/molinos' }] },
+];
+
+header.addEventListener('navegar', (e) => router.navigateByUrl(e.detail.liga.href));
+header.addEventListener('abrir-carrito', () => abrirCarrito());
+header.addEventListener('abrir-cuenta', () => router.navigateByUrl('/cuenta'));
+header.addEventListener('buscar-texto', async (e) => (header.sugerencias = await buscar(e.detail.texto)));
 ```
+
+Cada liga puede tener `hijos` (submenú sencillo) o `columnas` (mega menú, con
+`promo` opcional). En celular ambos se muestran como acordeón.
+
+| Atributo | Tipo | Por omisión |
+| --- | --- | --- |
+| `logo` · `nombre` | `string` | `''` |
+| `href-inicio` | `string` | `'/'` |
+| `ligas` | `LigaHeader[]` (JSON) | `[]` |
+| `piezas` | `number` (globito del carrito) | `0` |
+| `usuario` | `string` (vacío = "Entrar") | `''` |
+| `texto-entrar` · `texto-cuenta` | `string` | `'Entrar'` · `'Mi cuenta y pedidos'` |
+| `sin-buscador` | `boolean` | `false` |
+| `placeholder-buscador` | `string` | `'Buscar en la tienda'` |
+| `sugerencias` | `Sugerencia[]` (ver `lr-buscador`) | `[]` |
+| `buscando` | `boolean` | `false` |
+| `pegajoso` | `boolean` (pegado arriba; se hace más bajo al bajar) | `false` |
+| `ocultar-al-bajar` | `boolean` (con `pegajoso`) | `false` |
+| `ancho-celular` | `number` (px; debajo usa la vista de celular) | `900` |
+
+Eventos: `navegar` con `{ liga }`, `abrir-carrito`, `abrir-cuenta`, y los del
+buscador: `buscar-texto`, `buscar` y `elegir-sugerencia`.
+
+Métodos: `abrirMenu()` y `cerrarMenu()`.
+
+Slots: `anuncio` (arriba de todo), `carrito` (reemplaza el botón, por ejemplo
+con `<lr-mini-carrito>`) y `menu-pie` (abajo del menú de celular).
+
+Estilos: `--lr-header-fondo`, `--lr-header-texto`, `--lr-header-alto`,
+`--lr-header-alto-compacto`, `--lr-header-ancho`, `--lr-header-globo`,
+`--lr-header-avatar`, `--lr-header-promo-fondo`, `--lr-header-capa`,
+`::part(header)`, `::part(logo)`.
 
 ## Desarrollo
 

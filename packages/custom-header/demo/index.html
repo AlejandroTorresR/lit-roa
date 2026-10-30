@@ -5,15 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Demo · lr-custom-header</title>
     <style>
-      body {
-        margin: 0;
-        padding: 2rem 1rem;
-        font-family: system-ui, sans-serif;
-      }
+      body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f4f1ec; color: #111827; }
+      main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; display: grid; gap: 1rem; }
+      .hero { height: 300px; border-radius: 16px; background: linear-gradient(120deg, #1e3a8a55, #7c2d1255); }
+      .cajas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+      .cajas div { height: 160px; border-radius: 12px; background: #e7e2d9; }
+      .controles { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      pre { margin: 0; padding: 0.75rem; background: #111827; color: #e5e7eb; border-radius: 8px; white-space: pre-wrap; font-size: 0.8125rem; min-height: 1.2em; }
     </style>
     <script type="module" src="./demo.ts"></script>
   </head>
   <body>
-    <lr-custom-header></lr-custom-header>
+    <lr-custom-header id="header" nombre="Café Roa" logo="./logo.svg" piezas="3" pegajoso ocultar-al-bajar>
+      <lr-barra-anuncio slot="anuncio" mensajes='[{"texto":"Envío gratis desde $999","liga":"Ver detalles","href":"/envios"},{"texto":"6 meses sin intereses"}]' style="--lr-anuncio-fondo: #14532d"></lr-barra-anuncio>
+    </lr-custom-header>
+    <main>
+      <div class="controles">
+        <button id="sesion" type="button">Iniciar / cerrar sesión</button>
+        <button id="agregar" type="button">Agregar al carrito</button>
+      </div>
+      <pre id="registro">Eventos…</pre>
+      <div class="hero"></div>
+      <div class="cajas"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    </main>
   </body>
 </html>
