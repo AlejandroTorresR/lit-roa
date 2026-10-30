@@ -218,8 +218,13 @@ export class LrCodigo extends LitElement {
     this.control.value = valor;
     const cambio = valor !== this.value;
     this.value = valor;
-    // El evento nativo `input` ya atraviesa el shadow DOM.
-    if (cambio && valor.length === this.digitos) emitir<DetalleCodigoCompleto>(this, 'completo', { valor });
+    // El evento nativo `input` ya atraviesa el shadow DOM. `completo` sale después de que
+    // termina, para que quien escuche `input` en la página ya tenga el último dígito.
+    if (cambio && valor.length === this.digitos) {
+      setTimeout(() => {
+        if (this.value === valor) emitir<DetalleCodigoCompleto>(this, 'completo', { valor });
+      });
+    }
   }
 
   /** El cursor siempre queda al final: así las cajas se llenan en orden. */
