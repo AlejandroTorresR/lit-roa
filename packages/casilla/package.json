@@ -1,0 +1,30 @@
+{
+  "name": "@lit-roa/casilla",
+  "version": "0.1.0",
+  "description": "Casilla de verificación o interruptor con texto que admite ligas.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": [
+    "./dist/index.js"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@lit-roa/base": "^0.6.0",
+    "lit": "^3.3.3"
+  },
+  "license": "MIT"
+}

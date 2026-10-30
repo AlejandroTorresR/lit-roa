@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-selector</title>
+    <style>
+      body { margin: 0; padding: 2rem 1rem; font-family: Inter, system-ui, sans-serif; background: #f9fafb; color: #111827; }
+      main { max-width: 960px; margin: 0 auto; display: grid; gap: 2rem; }
+      section { display: grid; gap: 0.75rem; }
+      h2 { margin: 0; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+      .fila { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+      .tarjeta { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem 1.25rem; display: grid; gap: 1rem; }
+      pre { margin: 0; padding: 0.75rem; background: #111827; color: #e5e7eb; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8125rem; min-height: 1.2em; }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section style="max-width: 420px">
+        <h2>Selector</h2>
+        <form class="tarjeta" id="formulario">
+          <lr-selector id="sucursal" etiqueta="Sucursal" name="sucursal" placeholder="Elige una sucursal" requerido></lr-selector>
+          <lr-selector id="estado" etiqueta="Estado" name="estado" value="pue" ayuda="Donde recibes el pedido."></lr-selector>
+          <button>Enviar</button>
+        </form>
+      </section>
+      <section style="max-width: 420px">
+        <h2>Error y deshabilitado</h2>
+        <div class="tarjeta">
+          <lr-selector etiqueta="Con error" error="Esta sucursal no tiene todo tu carrito." opciones='[{"valor":"centro","etiqueta":"Centro"}]' value="centro"></lr-selector>
+          <lr-selector etiqueta="Deshabilitado" deshabilitado opciones='[{"valor":"a","etiqueta":"Sin opciones"}]'></lr-selector>
+        </div>
+      </section>
+      <pre id="registro">Eventos…</pre>
+    </main>
+  </body>
+</html>

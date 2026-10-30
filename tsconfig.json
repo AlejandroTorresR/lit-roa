@@ -81,6 +81,30 @@
     },
     {
       "path": "packages/pestanas"
+    },
+    {
+      "path": "packages/selector"
+    },
+    {
+      "path": "packages/opciones"
+    },
+    {
+      "path": "packages/casilla"
+    },
+    {
+      "path": "packages/codigo"
+    },
+    {
+      "path": "packages/estado-vacio"
+    },
+    {
+      "path": "packages/spinner"
+    },
+    {
+      "path": "packages/tarjeta-pedido"
+    },
+    {
+      "path": "packages/fecha-horario"
     }
   ]
 }
