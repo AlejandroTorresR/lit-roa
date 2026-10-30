@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/galeria",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Galería de imágenes con miniaturas, zoom y pantalla completa.",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,7 +23,7 @@
     "build": "tsc -b"
   },
   "dependencies": {
-    "@lit-roa/base": "^0.6.0",
+    "@lit-roa/base": "^0.7.0",
     "lit": "^3.3.3"
   },
   "license": "MIT"

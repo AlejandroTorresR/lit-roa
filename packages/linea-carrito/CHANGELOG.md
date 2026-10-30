@@ -1,5 +1,13 @@
 # @lit-roa/linea-carrito
 
+## 0.1.4
+
+### Patch Changes
+
+- Updated dependencies [e53a559]
+  - @lit-roa/base@0.7.0
+  - @lit-roa/cantidad@0.1.4
+
 ## 0.1.3
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @lit-roa/custom-header
 
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [e53a559]
+  - @lit-roa/base@0.7.0
+  - @lit-roa/buscador@0.1.3
+
 ## 0.2.0
 
 ### Minor Changes

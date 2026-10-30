@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/base",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Tokens de diseño, estilos y utilidades compartidas por los componentes.",
   "type": "module",
   "main": "./dist/index.js",
