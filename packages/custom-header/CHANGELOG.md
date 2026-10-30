@@ -1,5 +1,11 @@
 # @lit-roa/custom-header
 
+## 0.2.0
+
+### Minor Changes
+
+- 480033e: Header completo: logo y nombre, ligas con submenús y mega menú, buscador integrado, cuenta, carrito con contador, menú lateral en celular, modo pegajoso que se encoge y se esconde al bajar, y slot para la barra de anuncio.
+
 ## 0.1.5
 
 ### Patch Changes
