@@ -38,7 +38,7 @@ const archivos = {
       types: './dist/index.d.ts',
       exports: { '.': { types: './dist/index.d.ts', default: './dist/index.js' } },
       files: ['dist', 'src'],
-      sideEffects: ['./dist/index.js'],
+      sideEffects: ['./dist/*.js'],
       scripts: { dev: 'vite', build: 'tsc -b' },
       dependencies: { [base.name]: `^${base.version}`, lit },
       license: 'MIT',
