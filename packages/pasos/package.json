@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/pasos",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Pasos del checkout (stepper) responsive.",
   "type": "module",
   "main": "./dist/index.js",
@@ -28,6 +28,6 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@lit-roa/boton": "^0.1.5"
+    "@lit-roa/boton": "^0.1.6"
   }
 }

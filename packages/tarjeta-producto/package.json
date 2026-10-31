@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/tarjeta-producto",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Tarjeta de producto con imagen, nombre, precio y botón para agregar al carrito.",
   "type": "module",
   "main": "./dist/index.js",

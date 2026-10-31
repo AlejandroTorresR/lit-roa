@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/opciones",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Grupo de opciones (radio) como tarjetas o lista, para envío, sucursal o forma de pago.",
   "type": "module",
   "main": "./dist/index.js",

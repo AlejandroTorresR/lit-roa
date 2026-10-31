@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/barra-anuncio",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Barra de anuncios arriba del sitio que rota y se puede cerrar.",
   "type": "module",
   "main": "./dist/index.js",

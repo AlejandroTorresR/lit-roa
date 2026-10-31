@@ -1,5 +1,13 @@
 # @lit-roa/tarjeta-pedido
 
+## 0.1.2
+
+### Patch Changes
+
+- cd20251: Los sitios que importan un componente con `import '@lit-roa/<nombre>'` ya lo registran al compilar: antes el bundler descartaba el archivo del componente (solo `dist/index.js` estaba marcado con efectos) y `<lr-…>` quedaba sin definir.
+- Updated dependencies [cd20251]
+  - @lit-roa/etiqueta@0.1.6
+
 ## 0.1.1
 
 ### Patch Changes

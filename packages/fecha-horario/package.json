@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/fecha-horario",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Calendario con los días disponibles y los horarios del día para reservar.",
   "type": "module",
   "main": "./dist/index.js",
