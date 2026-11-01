@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing, type TemplateResult } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
+import { logoMercadoPago } from './mercado-pago-logo.js';
 import {
   emitir,
   estilosBase,
@@ -78,13 +79,11 @@ const iconosRedes: Record<RedSocial, { icono: TemplateResult; nombre: string }> 
   telegram: { icono: iconoBrandTelegram, nombre: 'Telegram' },
 };
 
-// TODO: cambiar por el SVG oficial del kit de marca de Mercado Pago.
-const mercadoPagoLogo = new URL('./mercado-pago.svg', import.meta.url).href;
 const metodosPago: Record<MetodoPago, { nombre: string; contenido: TemplateResult }> = {
   visa: { nombre: 'Visa', contenido: html`VISA` },
   mastercard: { nombre: 'Mastercard', contenido: html`<i></i><i></i>` },
   amex: { nombre: 'American Express', contenido: html`AMEX` },
-  'mercado-pago': { nombre: 'Mercado Pago', contenido: html`<img src=${mercadoPagoLogo}>` },
+  'mercado-pago': { nombre: 'Mercado Pago', contenido: html`<img src=${logoMercadoPago} alt="" />` },
 };
 
 /** Ancho (px) por debajo del cual el footer pasa a una columna con acordeones. */
