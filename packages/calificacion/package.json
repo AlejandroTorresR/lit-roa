@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/calificacion",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Calificación con estrellas, de solo lectura o editable.",
   "type": "module",
   "main": "./dist/index.js",

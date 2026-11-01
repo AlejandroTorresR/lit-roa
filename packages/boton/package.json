@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/boton",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Botón con variantes, tamaños, estado de carga y modo liga.",
   "type": "module",
   "main": "./dist/index.js",

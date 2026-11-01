@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/spinner",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Indicador de carga accesible.",
   "type": "module",
   "main": "./dist/index.js",

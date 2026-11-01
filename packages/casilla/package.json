@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/casilla",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Casilla de verificación o interruptor con texto que admite ligas.",
   "type": "module",
   "main": "./dist/index.js",

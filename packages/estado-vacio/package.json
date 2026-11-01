@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/estado-vacio",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Mensaje de lista vacía con ícono, título, texto y botón.",
   "type": "module",
   "main": "./dist/index.js",

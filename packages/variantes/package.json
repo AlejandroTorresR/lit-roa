@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/variantes",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Selector de variantes (talla, color) con agotados.",
   "type": "module",
   "main": "./dist/index.js",

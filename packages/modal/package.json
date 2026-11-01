@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/modal",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Ventana modal accesible con dialog nativo.",
   "type": "module",
   "main": "./dist/index.js",
@@ -28,6 +28,6 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@lit-roa/boton": "^0.1.5"
+    "@lit-roa/boton": "^0.1.6"
   }
 }

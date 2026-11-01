@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/etiqueta",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Etiqueta corta (badge) para Nuevo, Oferta, Agotado, etc.",
   "type": "module",
   "main": "./dist/index.js",

@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/mini-carrito",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Botón de carrito con contador y panel lateral.",
   "type": "module",
   "main": "./dist/index.js",
@@ -28,7 +28,7 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@lit-roa/boton": "^0.1.5",
-    "@lit-roa/linea-carrito": "^0.1.4"
+    "@lit-roa/boton": "^0.1.6",
+    "@lit-roa/linea-carrito": "^0.1.5"
   }
 }
