@@ -79,13 +79,12 @@ const iconosRedes: Record<RedSocial, { icono: TemplateResult; nombre: string }> 
 };
 
 // TODO: cambiar por el SVG oficial del kit de marca de Mercado Pago.
-const logoMercadoPago = html`<svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><ellipse cx="15" cy="10.5" rx="14" ry="9.5" fill="#00b1ea" stroke="#0a0a6b" stroke-width="1.4"/><path d="M4.5 9.5c2-1.6 4-2.2 6-1.4l3 1.2c1.2.5 2.2.3 3-.4l1.6-1.3c1.6-1 3.6-.9 5.5.2l2 1.4" fill="none" stroke="#0a0a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12.2l2.2 1.8c.6.5 1.4.5 1.9 0M10.6 11.4l2.4 2c.6.5 1.4.5 1.9 0M13.2 10.6l2.5 2c.6.5 1.4.4 1.8-.1l.3-.4M20.5 10.5l-2.8 1" fill="none" stroke="#0a0a6b" stroke-width="1.3" stroke-linecap="round"/></svg>`;
-
+const mercadoPagoLogo = new URL('./mercado-pago.svg', import.meta.url).href;
 const metodosPago: Record<MetodoPago, { nombre: string; contenido: TemplateResult }> = {
   visa: { nombre: 'Visa', contenido: html`VISA` },
   mastercard: { nombre: 'Mastercard', contenido: html`<i></i><i></i>` },
   amex: { nombre: 'American Express', contenido: html`AMEX` },
-  'mercado-pago': { nombre: 'Mercado Pago', contenido: html`${logoMercadoPago}<span>mercado<br />pago</span>` },
+  'mercado-pago': { nombre: 'Mercado Pago', contenido: html`<img src=${mercadoPagoLogo}>` },
 };
 
 /** Ancho (px) por debajo del cual el footer pasa a una columna con acordeones. */
@@ -321,12 +320,13 @@ export class LrCustomFooter extends LitElement {
       }
       .pago.mercado-pago {
         gap: 5px;
-        padding: 0 7px 0 5px;
+        padding: 2px;
         color: #0a0a6b;
         font-weight: 700;
         font-size: 8.5px;
         line-height: 1;
         text-align: left;
+        min-width: 94px;
       }
 
       /* Celular o contenedor angosto */
