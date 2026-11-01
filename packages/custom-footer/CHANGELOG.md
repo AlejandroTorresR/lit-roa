@@ -1,5 +1,11 @@
 # @lit-roa/custom-footer
 
+## 0.1.8
+
+### Patch Changes
+
+- c606fbe: Mercado pago logo
+
 ## 0.1.7
 
 ### Patch Changes
