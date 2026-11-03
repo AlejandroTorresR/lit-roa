@@ -1,5 +1,11 @@
 # @lit-roa/tarjeta-producto
 
+## 0.2.0
+
+### Minor Changes
+
+- f82d064: Toda la tarjeta es clickeable cuando tiene `href` y se levanta al pasar el mouse. Nuevos atributos `detalle` (fecha o duración bajo el nombre) y `precio-texto` (por ejemplo "Gratis"), variable `--lr-tarjeta-proporcion` para la imagen y el slot `etiqueta` acepta varias etiquetas sin encimarlas. Así sirve también para servicios y eventos.
+
 ## 0.1.8
 
 ### Patch Changes
