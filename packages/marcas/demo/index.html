@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-marcas</title>
+    <style>
+      body { margin: 0; padding: 2rem 1rem; font-family: Inter, system-ui, sans-serif; background: #f9fafb; color: #111827; }
+      main { max-width: 1100px; margin: 0 auto; display: grid; gap: 2.5rem; }
+      section { display: grid; gap: 0.75rem; }
+      h2 { margin: 0; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h2>Por omisión (40 px/s, hacia la izquierda)</h2>
+        <lr-marcas data-demo></lr-marcas>
+      </section>
+      <section>
+        <h2>En gris, más lenta, hacia la derecha</h2>
+        <lr-marcas data-demo gris velocidad="20" direccion="derecha" style="--lr-marcas-alto: 2.25rem"></lr-marcas>
+      </section>
+      <section>
+        <h2>Solo dos marcas (se repiten para llenar)</h2>
+        <lr-marcas id="pocas"></lr-marcas>
+      </section>
+      <section>
+        <h2>Desde HTML con JSON</h2>
+        <lr-marcas marcas='[{"src":"https://placehold.co/160x60?text=Uno","alt":"Uno"},{"src":"https://placehold.co/160x60?text=Dos","alt":"Dos"},{"src":"https://placehold.co/160x60?text=Tres","alt":"Tres"}]'></lr-marcas>
+      </section>
+    </main>
+  </body>
+</html>
