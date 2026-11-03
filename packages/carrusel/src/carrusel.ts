@@ -1,5 +1,7 @@
-import { LitElement, css, html, nothing } from 'lit';
+import { LitElement, css, html, nothing, type PropertyValues } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
+import EmblaCarousel, { type EmblaCarouselType, type EmblaOptionsType } from 'embla-carousel';
+import Fade from 'embla-carousel-fade';
 import { emitir, estilosBase, iconoChevronLeft, iconoChevronRight, iconoPlayerPause, iconoPlayerPlay, tokens } from '@lit-roa/base';
 
 export interface DetalleCambioDiapositiva {
@@ -7,12 +9,14 @@ export interface DetalleCambioDiapositiva {
 }
 
 /**
- * Carrusel de diapositivas (por ejemplo `<lr-banner>`). Avanza solo cada
+ * Carrusel de diapositivas (por ejemplo `<lr-banner>`), hecho sobre
+ * [Embla Carousel](https://www.embla-carousel.com). Avanza solo cada
  * `intervalo` ms, se pausa con el mouse encima, al enfocar algo adentro o si
  * la persona prefiere menos movimiento; tiene botón de pausa, flechas,
- * puntos y se desliza con el dedo.
+ * puntos o miniaturas, y se arrastra con el dedo o con el mouse.
  *
- * Con `por-vista` mayor a 1 muestra varias a la vez (carrusel de productos).
+ * Con `por-vista` mayor a 1 muestra varias a la vez (carrusel de productos);
+ * acepta decimales (`1.2`) para que se asome la siguiente.
  *
  * @fires cambio-diapositiva - `detail`: `{ indice }`.
  * @slot - Las diapositivas.
@@ -26,26 +30,32 @@ export class LrCarrusel extends LitElement {
       :host {
         display: block;
         position: relative;
+        min-width: 0;
         --_por-vista: 1;
         --_hueco: var(--lr-carrusel-espacio, 0px);
       }
-      .marco {
-        position: relative;
+      /* Ojo: nada con position entre :host y las diapositivas. Embla mide con
+         offsetLeft y, dentro de shadow DOM, las diapositivas del slot solo
+         comparten offsetParent con la pista si es el propio :host. */
+      .ventana {
+        overflow: hidden;
+        /* Que el ancho de las diapositivas no estire al carrusel (grid, flex). */
+        contain: inline-size;
+        border-radius: var(--lr-carrusel-radio, var(--_radio));
+        touch-action: pan-y pinch-zoom;
+      }
+      :host(:not([sin-arrastre])) .ventana {
+        cursor: grab;
+      }
+      :host(:not([sin-arrastre])) .ventana:active {
+        cursor: grabbing;
       }
       .pista {
         display: flex;
         gap: var(--_hueco);
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: none;
-        border-radius: var(--lr-carrusel-radio, var(--_radio));
-      }
-      .pista::-webkit-scrollbar {
-        display: none;
       }
       ::slotted(*) {
         flex: 0 0 calc((100% - (var(--_por-vista) - 1) * var(--_hueco)) / var(--_por-vista));
-        scroll-snap-align: start;
         box-sizing: border-box;
         min-width: 0;
       }
@@ -56,7 +66,7 @@ export class LrCarrusel extends LitElement {
       .flecha {
         all: unset;
         position: absolute;
-        top: calc(50% - 1.375rem);
+        top: calc(var(--_alto-ventana, 100%) / 2 - 1.375rem);
         display: grid;
         place-items: center;
         width: 2.75rem;
@@ -90,7 +100,7 @@ export class LrCarrusel extends LitElement {
         position: absolute;
         left: 0;
         right: 0;
-        bottom: 0.75rem;
+        top: calc(var(--_alto-ventana, 100%) - 2.25rem);
         margin: 0;
       }
       .puntos {
@@ -136,9 +146,54 @@ export class LrCarrusel extends LitElement {
       :host([puntos-encima]) .pausa {
         color: #fff;
       }
+      .miniaturas {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 2px;
+      }
+      .miniaturas::-webkit-scrollbar {
+        display: none;
+      }
+      .miniatura {
+        all: unset;
+        flex: 0 0 var(--lr-carrusel-miniatura, 4.5rem);
+        aspect-ratio: 1;
+        border-radius: calc(var(--_radio) * 0.75);
+        overflow: hidden;
+        background: #f3f4f6;
+        opacity: 0.55;
+        cursor: pointer;
+        transition: opacity 0.2s;
+        outline: 2px solid transparent;
+        outline-offset: -2px;
+      }
+      .miniatura:hover {
+        opacity: 0.85;
+      }
+      .miniatura[aria-current='true'] {
+        opacity: 1;
+        outline-color: var(--lr-carrusel-punto-activo, var(--_color-primario));
+      }
+      .miniatura img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .miniatura span {
+        display: grid;
+        place-items: center;
+        height: 100%;
+        font-size: 0.875rem;
+        color: var(--_color-texto-suave);
+      }
       .flecha:focus-visible,
       .punto:focus-visible,
-      .pausa:focus-visible {
+      .pausa:focus-visible,
+      .miniatura:focus-visible {
         outline: 2px solid var(--_color-primario);
         outline-offset: 2px;
       }
@@ -153,7 +208,7 @@ export class LrCarrusel extends LitElement {
   /** Milisegundos entre diapositivas. `0` = no avanza solo. */
   @property({ type: Number }) intervalo = 6000;
 
-  /** Diapositivas visibles a la vez (en pantallas de hasta 640 px se usa `por-vista-celular`). */
+  /** Diapositivas visibles a la vez; acepta decimales (`1.2`). En pantallas de hasta 640 px se usa `por-vista-celular`. */
   @property({ type: Number, attribute: 'por-vista' }) porVista = 1;
 
   @property({ type: Number, attribute: 'por-vista-celular' })
@@ -163,151 +218,268 @@ export class LrCarrusel extends LitElement {
   @property({ type: Boolean, reflect: true, attribute: 'puntos-encima' })
   puntosEncima = false;
 
-  /** Vuelve al inicio después de la última. */
-  @property({ type: Boolean }) ciclico = true;
+  /** Ciclo infinito: después de la última sigue la primera, sin regresar. Para quitarlo: `ciclico="false"`. */
+  @property({ converter: (valor) => valor !== 'false' }) ciclico = true;
+
+  /** `deslizar` (por omisión) o `desvanecer` (fundido; muestra una a la vez). */
+  @property() efecto: 'deslizar' | 'desvanecer' = 'deslizar';
+
+  /** Dónde queda la diapositiva activa cuando se ven varias: `inicio` o `centro`. */
+  @property() alinear: 'inicio' | 'centro' = 'inicio';
+
+  /** Las flechas y el autoavance mueven una vista completa en lugar de una diapositiva. */
+  @property({ type: Boolean, attribute: 'por-pagina' }) porPagina = false;
+
+  /** Muestra miniaturas en lugar de puntos (toma `data-miniatura`, `imagen` o el primer `<img>` de cada diapositiva). */
+  @property({ type: Boolean }) miniaturas = false;
+
+  /** Desactiva arrastrar con el dedo o el mouse. */
+  @property({ type: Boolean, reflect: true, attribute: 'sin-arrastre' })
+  sinArrastre = false;
 
   @property() etiqueta = 'Promociones';
 
   @state() private indice = 0;
-  @state() private total = 0;
+  @state() private paginas = 1;
+  @state() private puedeAnterior = false;
+  @state() private puedeSiguiente = false;
   @state() private pausadoPorPersona = false;
   @state() private celular = false;
+  @state() private lista: HTMLElement[] = [];
 
+  @query('.ventana') private ventana!: HTMLElement;
   @query('.pista') private pista!: HTMLElement;
+  @query('.miniaturas') private tiraMiniaturas?: HTMLElement;
 
+  private embla?: EmblaCarouselType;
   private temporizador?: ReturnType<typeof setInterval>;
-  private finDesplazamiento?: ReturnType<typeof setTimeout>;
-  private desplazandoPorCodigo = false;
   private encima = false;
+  private arrastrando = false;
   private observador?: ResizeObserver;
 
   override connectedCallback() {
     super.connectedCallback();
-    this.observador = new ResizeObserver(() => (this.celular = window.matchMedia('(max-width: 640px)').matches));
+    this.observador = new ResizeObserver(() => {
+      this.celular = window.matchMedia('(max-width: 640px)').matches;
+      if (this.ventana) this.style.setProperty('--_alto-ventana', `${this.ventana.offsetHeight}px`);
+    });
     this.observador.observe(this);
-    this.addEventListener('mouseenter', () => ((this.encima = true), this.detener()));
-    this.addEventListener('mouseleave', () => ((this.encima = false), this.programar()));
-    this.addEventListener('focusin', () => ((this.encima = true), this.detener()));
-    this.addEventListener('focusout', () => ((this.encima = false), this.programar()));
+    this.addEventListener('mouseenter', this.alEntrar);
+    this.addEventListener('mouseleave', this.alSalir);
+    this.addEventListener('focusin', this.alEntrar);
+    this.addEventListener('focusout', this.alSalir);
+    if (this.hasUpdated) this.crear();
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
     this.detener();
     this.observador?.disconnect();
+    this.removeEventListener('mouseenter', this.alEntrar);
+    this.removeEventListener('mouseleave', this.alSalir);
+    this.removeEventListener('focusin', this.alEntrar);
+    this.removeEventListener('focusout', this.alSalir);
+    this.embla?.destroy();
+    this.embla = undefined;
+  }
+
+  protected override firstUpdated() {
+    this.observador?.observe(this.ventana);
+  }
+
+  protected override updated(cambios: PropertyValues) {
+    const opciones = ['ciclico', 'efecto', 'alinear', 'porPagina', 'sinArrastre'];
+    if (!this.isConnected) return;
+    if (!this.embla || opciones.some((o) => cambios.has(o))) this.crear();
+    else if (cambios.has('porVista') || cambios.has('porVistaCelular') || cambios.has('celular')) this.embla.reInit();
+    if (cambios.has('intervalo')) this.programar();
+    if (cambios.has('indice')) this.centrarMiniatura();
   }
 
   override render() {
-    const vista = this.vistaActual();
-    const paginas = Math.max(1, this.total - vista + 1);
-    const autoplay = this.intervalo > 0 && paginas > 1 && !this.reducido();
+    const vista = this.efecto === 'desvanecer' ? 1 : this.vistaActual();
+    const autoplay = this.intervalo > 0 && this.paginas > 1 && !this.reducido();
+    const conMiniaturas = this.miniaturas && this.lista.length > 1;
     return html`
       <section aria-roledescription="carrusel" aria-label=${this.etiqueta} style="--_por-vista: ${vista}">
-        <div class="marco">
-          <div class="pista" aria-live=${autoplay && !this.pausadoPorPersona ? 'off' : 'polite'} @scroll=${this.alDesplazar}>
-            <slot @slotchange=${this.contar}></slot>
+        <div class="ventana" aria-live=${autoplay && !this.pausadoPorPersona ? 'off' : 'polite'}>
+          <div class="pista">
+            <slot @slotchange=${this.alCambiarDiapositivas}></slot>
           </div>
-          ${paginas > 1 ? this.flechas(paginas) : nothing}
         </div>
-        ${paginas > 1
+        ${this.paginas > 1 ? this.flechas() : nothing}
+        ${this.paginas > 1 && (autoplay || !conMiniaturas)
           ? html`<div class="controles">
               ${autoplay
                 ? html`<button class="pausa" aria-label=${this.pausadoPorPersona ? 'Reanudar' : 'Pausar'} @click=${this.alternarPausa}>
                     ${this.pausadoPorPersona ? iconoPlayerPlay : iconoPlayerPause}
                   </button>`
                 : nothing}
-              <div class="puntos">
-                ${Array.from(
-                  { length: paginas },
-                  (_, i) => html`<button
-                    class="punto"
-                    aria-label="Ir a ${i + 1} de ${paginas}"
-                    aria-current=${i === this.indice}
-                    @click=${() => this.ir(i)}
-                  >
-                    <i></i>
-                  </button>`
-                )}
-              </div>
+              ${conMiniaturas ? nothing : this.puntos()}
             </div>`
           : nothing}
+        ${conMiniaturas ? this.tira() : nothing}
       </section>
     `;
   }
 
-  private flechas(paginas: number) {
-    return html`<button
-        class="flecha anterior"
-        aria-label="Anterior"
-        ?disabled=${!this.ciclico && this.indice === 0}
-        @click=${() => this.ir(this.indice - 1)}
-      >
+  private flechas() {
+    return html`<button class="flecha anterior" aria-label="Anterior" ?disabled=${!this.puedeAnterior} @click=${this.anterior}>
         ${iconoChevronLeft}
       </button>
-      <button
-        class="flecha siguiente"
-        aria-label="Siguiente"
-        ?disabled=${!this.ciclico && this.indice >= paginas - 1}
-        @click=${() => this.ir(this.indice + 1)}
-      >
+      <button class="flecha siguiente" aria-label="Siguiente" ?disabled=${!this.puedeSiguiente} @click=${this.siguiente}>
         ${iconoChevronRight}
       </button>`;
   }
 
-  /** Muestra la diapositiva `indice`. */
+  private puntos() {
+    return html`<div class="puntos">
+      ${Array.from(
+        { length: this.paginas },
+        (_, i) => html`<button
+          class="punto"
+          aria-label="Ir a ${i + 1} de ${this.paginas}"
+          aria-current=${i === this.indice}
+          @click=${() => this.ir(i)}
+        >
+          <i></i>
+        </button>`
+      )}
+    </div>`;
+  }
+
+  private tira() {
+    const actual = this.diapositivaDePagina(this.indice);
+    return html`<div class="miniaturas">
+      ${this.lista.map((d, i) => {
+        const imagen = d.dataset.miniatura || d.getAttribute('imagen') || d.querySelector('img')?.currentSrc || d.querySelector('img')?.src;
+        return html`<button
+          class="miniatura"
+          aria-label="Ir a ${i + 1} de ${this.lista.length}"
+          aria-current=${i === actual}
+          @click=${() => this.irADiapositiva(i)}
+        >
+          ${imagen ? html`<img src=${imagen} alt="" loading="lazy" draggable="false" />` : html`<span>${i + 1}</span>`}
+        </button>`;
+      })}
+    </div>`;
+  }
+
+  /** Muestra la página `indice` (con `por-vista` 1, la diapositiva `indice`). */
   ir(indice: number) {
-    const paginas = Math.max(1, this.total - this.vistaActual() + 1);
-    let nuevo = indice;
-    if (this.ciclico) nuevo = (indice + paginas) % paginas;
-    else nuevo = Math.min(Math.max(0, indice), paginas - 1);
-    this.desplazandoPorCodigo = true;
-    clearTimeout(this.finDesplazamiento);
-    this.finDesplazamiento = setTimeout(() => (this.desplazandoPorCodigo = false), 600);
-    this.pista.scrollTo({
-      left: nuevo * this.paso(),
-      behavior: this.reducido() ? 'instant' : 'smooth',
-    });
-    this.fijar(nuevo);
+    if (!this.embla) return;
+    const total = this.paginas;
+    const nuevo = this.ciclico ? ((indice % total) + total) % total : Math.min(Math.max(0, indice), total - 1);
+    this.embla.scrollTo(nuevo, this.reducido());
     this.programar();
   }
 
+  private anterior = () => {
+    this.embla?.scrollPrev(this.reducido());
+    this.programar();
+  };
+
+  private siguiente = () => {
+    this.embla?.scrollNext(this.reducido());
+    this.programar();
+  };
+
+  private irADiapositiva(diapositiva: number) {
+    if (!this.embla) return;
+    const pagina = this.embla.internalEngine().slideRegistry.findIndex((grupo) => grupo.includes(diapositiva));
+    this.ir(pagina < 0 ? diapositiva : pagina);
+  }
+
+  private diapositivaDePagina(pagina: number) {
+    return this.embla?.internalEngine().slideRegistry[pagina]?.[0] ?? pagina;
+  }
+
+  private opciones(): EmblaOptionsType {
+    return {
+      container: this.pista,
+      slides: this.lista,
+      loop: this.ciclico,
+      align: this.alinear === 'centro' ? 'center' : 'start',
+      containScroll: this.ciclico || this.alinear === 'centro' ? false : 'trimSnaps',
+      slidesToScroll: this.porPagina ? 'auto' : 1,
+      watchDrag: !this.sinArrastre,
+      duration: 28,
+    };
+  }
+
+  private crear() {
+    this.embla?.destroy();
+    this.lista = this.diapositivas();
+    this.etiquetar();
+    this.embla = EmblaCarousel(this.ventana, this.opciones(), this.efecto === 'desvanecer' ? [Fade()] : []);
+    this.embla
+      .on('select', this.sincronizar)
+      .on('reInit', this.sincronizar)
+      .on('pointerDown', () => ((this.arrastrando = true), this.detener()))
+      .on('pointerUp', () => ((this.arrastrando = false), this.programar()));
+    this.sincronizar();
+    this.programar();
+  }
+
+  private alCambiarDiapositivas() {
+    if (!this.embla) return;
+    this.lista = this.diapositivas();
+    this.etiquetar();
+    this.embla.reInit(this.opciones());
+    this.programar();
+  }
+
+  private sincronizar = () => {
+    const embla = this.embla;
+    if (!embla) return;
+    this.paginas = Math.max(1, embla.scrollSnapList().length);
+    this.puedeAnterior = embla.canScrollPrev();
+    this.puedeSiguiente = embla.canScrollNext();
+    const indice = embla.selectedScrollSnap();
+    if (indice !== this.indice) {
+      this.indice = indice;
+      emitir<DetalleCambioDiapositiva>(this, 'cambio-diapositiva', { indice });
+    }
+  };
+
   private diapositivas() {
     return ((this.renderRoot.querySelector('slot') as HTMLSlotElement | null)?.assignedElements() as HTMLElement[]) ?? [];
+  }
+
+  private etiquetar() {
+    this.lista.forEach((d, i) => {
+      d.setAttribute('role', 'group');
+      d.setAttribute('aria-roledescription', 'diapositiva');
+      if (!d.hasAttribute('aria-label') || d.dataset.lrEtiquetaAuto !== undefined) {
+        d.setAttribute('aria-label', `${i + 1} de ${this.lista.length}`);
+        d.dataset.lrEtiquetaAuto = '';
+      }
+    });
+  }
+
+  private centrarMiniatura() {
+    const tira = this.tiraMiniaturas;
+    const boton = tira?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!tira || !boton) return;
+    const izquierda = boton.offsetLeft - tira.offsetLeft;
+    if (izquierda < tira.scrollLeft || izquierda + boton.offsetWidth > tira.scrollLeft + tira.clientWidth) {
+      tira.scrollTo({ left: izquierda - (tira.clientWidth - boton.offsetWidth) / 2, behavior: this.reducido() ? 'instant' : 'smooth' });
+    }
   }
 
   private vistaActual() {
     return Math.max(1, this.celular ? this.porVistaCelular : this.porVista);
   }
 
-  private fijar(indice: number) {
-    if (indice === this.indice) return;
-    this.indice = indice;
-    emitir<DetalleCambioDiapositiva>(this, 'cambio-diapositiva', { indice });
-  }
+  private alEntrar = () => {
+    this.encima = true;
+    this.detener();
+  };
 
-  private contar() {
-    const lista = this.diapositivas();
-    this.total = lista.length;
-    lista.forEach((d, i) => {
-      d.setAttribute('role', 'group');
-      d.setAttribute('aria-roledescription', 'diapositiva');
-      if (!d.hasAttribute('aria-label')) d.setAttribute('aria-label', `${i + 1} de ${lista.length}`);
-    });
+  private alSalir = () => {
+    this.encima = false;
     this.programar();
-  }
-
-  /** Ancho de una diapositiva más el espacio entre ellas. */
-  private paso() {
-    const primera = this.diapositivas()[0];
-    if (!primera) return this.pista.clientWidth;
-    return primera.getBoundingClientRect().width + (parseFloat(getComputedStyle(this.pista).columnGap) || 0);
-  }
-
-  private alDesplazar() {
-    if (this.desplazandoPorCodigo || !this.total) return;
-    const cercano = Math.round(this.pista.scrollLeft / this.paso());
-    this.fijar(Math.min(cercano, Math.max(0, this.total - this.vistaActual())));
-  }
+  };
 
   private alternarPausa() {
     this.pausadoPorPersona = !this.pausadoPorPersona;
@@ -321,8 +493,11 @@ export class LrCarrusel extends LitElement {
 
   private programar() {
     this.detener();
-    if (!this.intervalo || this.encima || this.pausadoPorPersona || this.reducido() || this.total <= this.vistaActual()) return;
-    this.temporizador = setInterval(() => this.ir(this.indice + 1), this.intervalo);
+    if (!this.embla || !this.intervalo || this.encima || this.arrastrando || this.pausadoPorPersona || this.reducido() || this.paginas <= 1) return;
+    this.temporizador = setInterval(() => {
+      if (this.embla?.canScrollNext()) this.embla.scrollNext();
+      else this.embla?.scrollTo(0);
+    }, this.intervalo);
   }
 
   private detener() {

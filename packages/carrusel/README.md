@@ -1,9 +1,12 @@
 # @lit-roa/carrusel
 
-Carrusel accesible: avanza solo, se pausa con el mouse encima, al enfocar algo
+Carrusel accesible hecho sobre [Embla Carousel](https://www.embla-carousel.com)
+(~8 KB con gzip, incluido el efecto de desvanecer). Avanza solo, se pausa con el mouse encima, al enfocar algo
 adentro o si la persona prefiere menos movimiento. Tiene botón de pausa,
-flechas, puntos y se desliza con el dedo. Con `por-vista` muestra varias
-diapositivas a la vez (por ejemplo, tarjetas de producto).
+flechas, puntos o miniaturas, y se arrastra con el dedo o con el mouse. El ciclo
+es infinito de verdad: después de la última sigue la primera, sin regresar. Con
+`por-vista` muestra varias diapositivas a la vez (por ejemplo, tarjetas de
+producto); con decimales (`1.3`) se asoma la siguiente.
 
 ```bash
 npm install @lit-roa/carrusel @lit-roa/banner
@@ -19,6 +22,12 @@ npm install @lit-roa/carrusel @lit-roa/banner
   <lr-tarjeta-producto …></lr-tarjeta-producto>
   …
 </lr-carrusel>
+
+<!-- Galería con fundido y miniaturas -->
+<lr-carrusel efecto="desvanecer" miniaturas intervalo="0" etiqueta="Galería">
+  <img src="/img/a.jpg" alt="…" />
+  <img src="/img/b.jpg" alt="…" data-miniatura="/img/b-chica.jpg" />
+</lr-carrusel>
 ```
 
 | Atributo | Tipo | Por omisión |
@@ -26,13 +35,18 @@ npm install @lit-roa/carrusel @lit-roa/banner
 | `intervalo` | `number` (ms; `0` = no avanza solo) | `6000` |
 | `por-vista` · `por-vista-celular` | `number` (celular = hasta 640 px) | `1` · `1` |
 | `puntos-encima` | `boolean` (puntos sobre la imagen) | `false` |
-| `ciclico` | `boolean` (después de la última vuelve a la primera) | `true` |
+| `ciclico` | ciclo infinito; para quitarlo: `ciclico="false"` | `true` |
+| `efecto` | `'deslizar' \| 'desvanecer'` (fundido; una a la vez) | `'deslizar'` |
+| `alinear` | `'inicio' \| 'centro'` (dónde queda la activa) | `'inicio'` |
+| `por-pagina` | `boolean` (flechas y autoavance mueven una vista completa) | `false` |
+| `miniaturas` | `boolean` (miniaturas en lugar de puntos; usa `data-miniatura`, `imagen` o el primer `<img>`) | `false` |
+| `sin-arrastre` | `boolean` (no se arrastra con dedo ni mouse) | `false` |
 | `etiqueta` | `string` (nombre para lectores de pantalla) | `'Promociones'` |
 
 Método: `ir(indice)`. Evento: `cambio-diapositiva` con `{ indice }`.
 
 Estilos: `--lr-carrusel-espacio`, `--lr-carrusel-radio`, `--lr-carrusel-punto`,
-`--lr-carrusel-punto-activo`.
+`--lr-carrusel-punto-activo`, `--lr-carrusel-miniatura` (tamaño, `4.5rem`).
 
 ## Desarrollo
 
