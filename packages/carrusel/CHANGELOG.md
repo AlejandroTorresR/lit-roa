@@ -1,5 +1,11 @@
 # @lit-roa/carrusel
 
+## 0.2.0
+
+### Minor Changes
+
+- 2a2e5f3: `lr-carrusel` ahora usa Embla Carousel: ciclo infinito real (sin regresar al inicio), arrastre con mouse además del dedo, y opciones nuevas `efecto="desvanecer"`, `miniaturas`, `alinear="centro"`, `por-pagina` y `sin-arrastre`. `por-vista` acepta decimales para que se asome la siguiente. `ciclico="false"` ya funciona desde HTML. Los atributos, el método `ir()` y el evento `cambio-diapositiva` no cambian.
+
 ## 0.1.3
 
 ### Patch Changes
