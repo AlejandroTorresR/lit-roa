@@ -8,10 +8,12 @@ export interface DetalleAgregar {
 }
 
 /**
- * Tarjeta de producto.
+ * Tarjeta de producto, servicio o evento. Con `href`, toda la tarjeta es una liga
+ * y se levanta un poco al pasar el mouse; el botón (si hay) sigue siendo independiente.
  *
  * @fires agregar-al-carrito - Al tocar el botón. `detail`: `{ id, cantidad }`.
- * @slot etiqueta - Contenido sobre la imagen, por ejemplo "Nuevo" u "Oferta".
+ * @slot etiqueta - Contenido sobre la imagen, por ejemplo "Nuevo" u "Oferta". Acepta varias.
+ * @cssprop --lr-tarjeta-proporcion - Proporción de la imagen (por omisión `1`; servicios usan `4 / 3`).
  */
 @customElement('lr-tarjeta-producto')
 export class LrTarjetaProducto extends LitElement {
@@ -23,6 +25,7 @@ export class LrTarjetaProducto extends LitElement {
         display: block;
       }
       article {
+        position: relative;
         display: flex;
         flex-direction: column;
         height: 100%;
@@ -31,10 +34,30 @@ export class LrTarjetaProducto extends LitElement {
         border-radius: var(--_radio);
         box-shadow: var(--_sombra);
         overflow: hidden;
+        transition:
+          box-shadow 0.15s,
+          transform 0.15s;
+      }
+      /* Con liga, toda la tarjeta es clickeable y se levanta un poco al pasar el mouse. */
+      article.con-liga:hover {
+        box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+        transform: translateY(-2px);
+      }
+      article:has(a:focus-visible) {
+        outline: 2px solid var(--_color-primario);
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        article {
+          transition: none;
+        }
+        article.con-liga:hover {
+          transform: none;
+        }
       }
       .imagen {
         position: relative;
-        aspect-ratio: 1;
+        aspect-ratio: var(--lr-tarjeta-proporcion, 1);
         background: var(--_color-borde);
       }
       .imagen img {
@@ -43,10 +66,13 @@ export class LrTarjetaProducto extends LitElement {
         object-fit: cover;
         display: block;
       }
-      .imagen ::slotted(*) {
+      .etiquetas {
         position: absolute;
         top: 0.5rem;
         left: 0.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
       }
       .cuerpo {
         display: flex;
@@ -63,9 +89,22 @@ export class LrTarjetaProducto extends LitElement {
       a {
         color: inherit;
         text-decoration: none;
+        outline: none;
       }
-      a:hover {
-        text-decoration: underline;
+      /* La liga del nombre se estira para cubrir toda la tarjeta. */
+      a::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+      .detalle {
+        margin: -0.25rem 0 0;
+        color: var(--_color-texto-suave);
+        font-size: 0.875rem;
+      }
+      .detalle::first-letter {
+        text-transform: uppercase;
       }
       .precios {
         display: flex;
@@ -83,6 +122,8 @@ export class LrTarjetaProducto extends LitElement {
         font-size: 0.875rem;
       }
       button {
+        position: relative;
+        z-index: 2;
         font: inherit;
         font-weight: 600;
         padding: 0.625rem 1rem;
@@ -116,6 +157,12 @@ export class LrTarjetaProducto extends LitElement {
   /** Precio anterior; si es mayor que `precio` se muestra tachado. */
   @property({ type: Number, attribute: 'precio-antes' }) precioAntes?: number;
 
+  /** Texto en lugar del precio formateado, por ejemplo "Gratis". */
+  @property({ attribute: 'precio-texto' }) precioTexto = '';
+
+  /** Línea bajo el nombre: fecha de un evento, duración de un servicio… */
+  @property() detalle = '';
+
   @property() moneda = 'MXN';
 
   @property() imagen = '';
@@ -129,17 +176,19 @@ export class LrTarjetaProducto extends LitElement {
 
   override render() {
     const titulo = this.href ? html`<a href=${this.href}>${this.nombre}</a>` : this.nombre;
-    const conDescuento = this.precioAntes !== undefined && this.precioAntes > this.precio;
+    const conDescuento =
+      !this.precioTexto && this.precioAntes !== undefined && this.precioAntes > this.precio;
     return html`
-      <article>
+      <article class=${this.href ? 'con-liga' : ''}>
         <div class="imagen">
           ${this.imagen ? html`<img src=${this.imagen} alt=${this.nombre} loading="lazy" />` : nothing}
-          <slot name="etiqueta"></slot>
+          <div class="etiquetas"><slot name="etiqueta"></slot></div>
         </div>
         <div class="cuerpo">
           <h3>${titulo}</h3>
+          ${this.detalle ? html`<p class="detalle">${this.detalle}</p>` : nothing}
           <div class="precios">
-            <span class="precio">${formatearPrecio(this.precio, this.moneda)}</span>
+            <span class="precio">${this.precioTexto || formatearPrecio(this.precio, this.moneda)}</span>
             ${conDescuento
               ? html`<span class="antes">${formatearPrecio(this.precioAntes!, this.moneda)}</span>`
               : nothing}

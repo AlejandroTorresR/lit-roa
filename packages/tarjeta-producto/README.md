@@ -1,7 +1,11 @@
 # @lit-roa/tarjeta-producto
 
-Tarjeta de producto con imagen, nombre, precio (con precio anterior tachado
-si hay descuento) y botón para agregar al carrito.
+Tarjeta de producto, servicio o evento con imagen, nombre, una línea de detalle
+opcional (fecha, duración), precio (con precio anterior tachado si hay
+descuento) y botón opcional para agregar al carrito.
+
+Con `href`, **toda la tarjeta es clickeable** y se levanta un poco al pasar el
+mouse. El botón sigue funcionando aparte (no abre la liga).
 
 ```bash
 npm install @lit-roa/tarjeta-producto
@@ -30,11 +34,13 @@ import '@lit-roa/tarjeta-producto';
 | `nombre` | `nombre` | `string` | `''` |
 | `precio` | `precio` | `number` | `0` |
 | `precio-antes` | `precioAntes` | `number` | — |
+| `precio-texto` | `precioTexto` | `string` | `''` (ej. `"Gratis"`, reemplaza al precio) |
+| `detalle` | `detalle` | `string` | `''` (ej. fecha del evento o duración) |
 | `moneda` | `moneda` | `string` | `'MXN'` |
 | `imagen` | `imagen` | `string` | `''` |
 | `href` | `href` | `string` | `''` |
 | `agotado` | `agotado` | `boolean` | `false` |
-| `texto-boton` | `textoBoton` | `string` | `'Agregar al carrito'` |
+| `texto-boton` | `textoBoton` | `string` | `''` (sin texto no hay botón) |
 
 ## Eventos
 
@@ -46,7 +52,25 @@ import '@lit-roa/tarjeta-producto';
 
 | Slot | Uso |
 | --- | --- |
-| `etiqueta` | Contenido sobre la imagen ("Nuevo", "Oferta") |
+| `etiqueta` | Contenido sobre la imagen ("Nuevo", "Oferta"); acepta varias |
+
+## Variables CSS
+
+| Variable | Uso |
+| --- | --- |
+| `--lr-tarjeta-proporcion` | Proporción de la imagen (por omisión `1`; para servicios, `4 / 3`) |
+
+```html
+<!-- Servicio o evento -->
+<lr-tarjeta-producto
+  style="--lr-tarjeta-proporcion: 4 / 3"
+  nombre="Taller de barismo"
+  detalle="sábado 15 de noviembre, 10:00"
+  precio-texto="Gratis"
+  imagen="https://…/taller.jpg"
+  href="/eventos/taller-barismo"
+></lr-tarjeta-producto>
+```
 
 ## Desarrollo
 
