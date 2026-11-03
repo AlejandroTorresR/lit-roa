@@ -105,6 +105,9 @@
     },
     {
       "path": "packages/fecha-horario"
+    },
+    {
+      "path": "packages/marcas"
     }
   ]
 }
