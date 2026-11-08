@@ -65,7 +65,7 @@ Métodos: `abrirMenu()` y `cerrarMenu()`.
 Slots: `anuncio` (arriba de todo), `carrito` (reemplaza el botón, por ejemplo
 con `<lr-mini-carrito>`) y `menu-pie` (abajo del menú de celular).
 
-Estilos: `--lr-header-fondo`, `--lr-header-texto`, `--lr-header-alto`,
+Estilos: `--lr-header-fondo` y `--lr-header-texto` (también la cabecera del menú de celular), `--lr-header-alto`,
 `--lr-header-alto-compacto`, `--lr-header-ancho`, `--lr-header-globo`,
 `--lr-header-avatar`, `--lr-header-promo-fondo`, `--lr-header-capa`,
 `::part(header)`, `::part(logo)`.

@@ -385,13 +385,15 @@ export class LrCustomHeader extends LitElement {
         justify-content: space-between;
         gap: 0.5rem;
         padding: 0.75rem 0.75rem 0.75rem 1.125rem;
-        border-bottom: 1px solid #e5e7eb;
+        /* Mismo fondo y texto que el encabezado, para que el logo se vea igual */
+        background: var(--_fondo);
+        color: var(--_texto);
       }
       .cab .logo {
         flex: initial;
       }
       .cab .icono:hover {
-        background: #f3f4f6;
+        background: color-mix(in srgb, currentColor 12%, transparent);
       }
       .menu {
         flex: 1;
