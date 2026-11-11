@@ -1,5 +1,11 @@
 # @lit-roa/custom-header
 
+## 0.3.0
+
+### Minor Changes
+
+- 9d99cde: Atributos `sin-carrito` y `sin-cuenta` para ocultar el carrito y la cuenta (tiendas que solo muestran su catálogo).
+
 ## 0.2.3
 
 ### Patch Changes
