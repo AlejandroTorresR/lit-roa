@@ -489,6 +489,12 @@ export class LrCustomHeader extends LitElement {
   /** Oculta el buscador. */
   @property({ type: Boolean, attribute: 'sin-buscador' }) sinBuscador = false;
 
+  /** Oculta el carrito (por ejemplo, en una tienda que solo muestra su catálogo). */
+  @property({ type: Boolean, attribute: 'sin-carrito' }) sinCarrito = false;
+
+  /** Oculta el botón de cuenta ("Entrar" o el nombre), también en el menú lateral. */
+  @property({ type: Boolean, attribute: 'sin-cuenta' }) sinCuenta = false;
+
   @property({ attribute: 'placeholder-buscador' }) placeholderBuscador = 'Buscar en la tienda';
 
   /** Sugerencias para el buscador (ver `lr-buscador`). */
@@ -591,9 +597,11 @@ export class LrCustomHeader extends LitElement {
         </nav>
         <div class="pie">
           <slot name="menu-pie"></slot>
-          <button class="boton-cuenta" @click=${this.alCuenta}>
-            ${this.usuario ? html`${iconoUser} ${this.textoCuenta}` : this.textoEntrar}
-          </button>
+          ${this.sinCuenta
+            ? nothing
+            : html`<button class="boton-cuenta" @click=${this.alCuenta}>
+                ${this.usuario ? html`${iconoUser} ${this.textoCuenta}` : this.textoEntrar}
+              </button>`}
         </div>
       </dialog>`;
   }
@@ -617,6 +625,7 @@ export class LrCustomHeader extends LitElement {
   }
 
   private cuentaTpl(conTexto: boolean) {
+    if (this.sinCuenta) return nothing;
     if (!conTexto) {
       return html`<button class="icono" aria-label=${this.usuario ? `${this.textoCuenta}: ${this.usuario}` : this.textoEntrar} @click=${this.alCuenta}>
         ${this.usuario ? html`<span class="avatar">${this.iniciales()}</span>` : iconoUser}
@@ -630,6 +639,7 @@ export class LrCustomHeader extends LitElement {
   }
 
   private carritoTpl() {
+    if (this.sinCarrito) return nothing;
     return html`<slot name="carrito">
       <button class="icono" aria-label="Carrito, ${this.piezas} ${this.piezas === 1 ? 'pieza' : 'piezas'}" @click=${this.alCarrito}>
         ${iconoShoppingBag}${this.piezas > 0 ? html`<span class="globo" aria-hidden="true">${this.piezas > 99 ? '99+' : this.piezas}</span>` : nothing}
