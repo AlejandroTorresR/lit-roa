@@ -50,6 +50,7 @@ Cada liga puede tener `hijos` (submenú sencillo) o `columnas` (mega menú, con
 | `usuario` | `string` (vacío = "Entrar") | `''` |
 | `texto-entrar` · `texto-cuenta` | `string` | `'Entrar'` · `'Mi cuenta y pedidos'` |
 | `sin-buscador` | `boolean` | `false` |
+| `sin-carrito` · `sin-cuenta` | `boolean` (oculta el carrito o la cuenta, p. ej. en una tienda que solo muestra catálogo) | `false` |
 | `placeholder-buscador` | `string` | `'Buscar en la tienda'` |
 | `sugerencias` | `Sugerencia[]` (ver `lr-buscador`) | `[]` |
 | `buscando` | `boolean` | `false` |
