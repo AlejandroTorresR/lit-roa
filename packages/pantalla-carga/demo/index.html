@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-pantalla-carga</title>
+    <!-- Lo mismo que va en el index.html del sitio: la pantalla se ve antes de que cargue el JavaScript -->
+    <style>
+      lr-pantalla-carga:not(:defined) { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #fff; }
+      lr-pantalla-carga:not(:defined) > img { width: 7.5rem; height: 7.5rem; object-fit: contain; }
+      body { margin: 0; padding: 2rem 1rem; font-family: Inter, system-ui, sans-serif; background: #f9fafb; color: #111827; }
+      main { max-width: 960px; margin: 0 auto; display: grid; gap: 1.25rem; }
+      h1 { margin: 0; font-size: 1.25rem; }
+      .fila { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+      button { font: inherit; padding: 0.5rem 0.9rem; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; }
+      label { display: inline-flex; gap: 0.4rem; align-items: center; }
+      input { width: 6rem; font: inherit; padding: 0.35rem 0.5rem; }
+      pre { margin: 0; padding: 0.75rem; background: #111827; color: #e5e7eb; border-radius: 8px; white-space: pre-wrap; font-size: 0.8125rem; min-height: 1.2em; }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <lr-pantalla-carga id="pantalla" texto="Cargando la tienda…">
+      <img src="./logo.svg" alt="Tienda demo" />
+    </lr-pantalla-carga>
+    <main>
+      <h1>lr-pantalla-carga</h1>
+      <p>Se quita sola al tope (4 s desde que abrió la página). Usa los botones para repetirla.</p>
+      <div class="fila">
+        <label>Quitar a los <input id="espera" type="number" value="1500" step="250" /> ms</label>
+        <button id="repetir">Repetir</button>
+        <button id="lenta">Repetir sin respuesta (se quita por el tope)</button>
+      </div>
+      <pre id="registro">Eventos…</pre>
+    </main>
+  </body>
+</html>
