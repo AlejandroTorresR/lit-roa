@@ -108,6 +108,9 @@
     },
     {
       "path": "packages/marcas"
+    },
+    {
+      "path": "packages/pantalla-carga"
     }
   ]
 }
