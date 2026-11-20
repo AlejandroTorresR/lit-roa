@@ -142,7 +142,7 @@ export class LrPantallaCarga extends LitElement {
   @property({ type: Number, attribute: 'aviso-ms' }) avisoMs = 2500;
 
   /** Milisegundos (desde que empezó a cargar la página) tras los que se quita sola. 0 = sin tope. */
-  @property({ type: Number, attribute: 'tope-ms' }) topeMs = 4000;
+  @property({ type: Number, attribute: 'tope-ms' }) topeMs = 5000;
 
   /** Mientras desaparece. */
   @property({ type: Boolean, reflect: true }) saliendo = false;
