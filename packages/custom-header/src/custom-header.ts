@@ -13,6 +13,9 @@ import {
 import '@lit-roa/buscador';
 import type { Sugerencia } from '@lit-roa/buscador';
 
+/** Campana (Tabler `bell`). */
+const iconoBell = html`<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>`;
+
 export interface LigaHeader {
   texto: string;
   href?: string;
@@ -31,7 +34,8 @@ export interface DetalleNavegar {
 
 /**
  * Encabezado de la tienda: logo, ligas con submenús o mega menú, buscador,
- * cuenta y carrito. En pantallas angostas muestra un menú lateral. Puede
+ * notificaciones, cuenta y carrito. En pantallas angostas muestra un menú
+ * lateral, donde va la cuenta para no llenar el encabezado de botones. Puede
  * quedarse pegado arriba y hacerse más bajo al hacer scroll.
  *
  * Las ligas no navegan solas: el sitio escucha `navegar` y decide.
@@ -39,6 +43,7 @@ export interface DetalleNavegar {
  * @fires navegar - Al tocar una liga, el logo o una promoción. `detail`: `{ liga }`.
  * @fires abrir-carrito - Al tocar el carrito.
  * @fires abrir-cuenta - Al tocar "Entrar" o el nombre de la persona.
+ * @fires abrir-notificaciones - Al tocar la campana (solo con `con-avisos`).
  * @fires buscar-texto - (del buscador) Al escribir. `detail`: `{ texto }`.
  * @fires buscar - (del buscador) Al presionar Enter. `detail`: `{ texto }`.
  * @fires elegir-sugerencia - (del buscador) `detail`: `{ sugerencia }`.
@@ -479,6 +484,14 @@ export class LrCustomHeader extends LitElement {
   /** Piezas en el carrito (globito). */
   @property({ type: Number }) piezas = 0;
 
+  /** Muestra la campana de notificaciones (por ejemplo, solo con sesión iniciada). */
+  @property({ type: Boolean, attribute: 'con-avisos' }) conAvisos = false;
+
+  /** Notificaciones sin leer (globito de la campana). */
+  @property({ type: Number }) avisos = 0;
+
+  @property({ attribute: 'texto-avisos' }) textoAvisos = 'Notificaciones';
+
   /** Nombre de la persona con sesión iniciada; vacío muestra "Entrar". */
   @property() usuario = '';
 
@@ -573,7 +586,7 @@ export class LrCustomHeader extends LitElement {
             </nav>`
           : nothing}
         ${this.buscadorTpl()}
-        <div class="acciones ${this.sinBuscador ? 'solo-acciones' : ''}">${this.cuentaTpl(true)} ${this.carritoTpl()}</div>
+        <div class="acciones ${this.sinBuscador ? 'solo-acciones' : ''}">${this.avisosTpl()} ${this.cuentaTpl()} ${this.carritoTpl()}</div>
       </div>
       ${liga?.columnas?.length ? this.megaTpl(liga) : nothing}`;
   }
@@ -582,7 +595,7 @@ export class LrCustomHeader extends LitElement {
     return html`<div class="fila">
         <button class="icono" aria-label="Abrir menú" aria-haspopup="dialog" @click=${this.abrirMenu}>${iconoMenu2}</button>
         ${this.logoTpl()}
-        <div class="acciones">${this.cuentaTpl(false)} ${this.carritoTpl()}</div>
+        <div class="acciones">${this.avisosTpl()} ${this.carritoTpl()}</div>
       </div>
       ${this.sinBuscador ? nothing : html`<div class="barra-buscar">${this.buscadorTpl()}</div>`}
       <dialog aria-label="Menú" @click=${this.alClicDialogo} @close=${() => (this.abierta = -1)}>
@@ -600,7 +613,9 @@ export class LrCustomHeader extends LitElement {
           ${this.sinCuenta
             ? nothing
             : html`<button class="boton-cuenta" @click=${this.alCuenta}>
-                ${this.usuario ? html`${iconoUser} ${this.textoCuenta}` : this.textoEntrar}
+                ${this.usuario
+                  ? html`<span class="avatar" aria-hidden="true">${this.iniciales()}</span> ${this.textoCuenta}`
+                  : html`${iconoUser} ${this.textoEntrar}`}
               </button>`}
         </div>
       </dialog>`;
@@ -624,17 +639,25 @@ export class LrCustomHeader extends LitElement {
     ></lr-buscador>`;
   }
 
-  private cuentaTpl(conTexto: boolean) {
+  /** Cuenta en escritorio; en celular va en el menú lateral. */
+  private cuentaTpl() {
     if (this.sinCuenta) return nothing;
-    if (!conTexto) {
-      return html`<button class="icono" aria-label=${this.usuario ? `${this.textoCuenta}: ${this.usuario}` : this.textoEntrar} @click=${this.alCuenta}>
-        ${this.usuario ? html`<span class="avatar">${this.iniciales()}</span>` : iconoUser}
-      </button>`;
-    }
     return html`<button class="cuenta" @click=${this.alCuenta}>
       ${this.usuario
         ? html`<span class="avatar" aria-hidden="true">${this.iniciales()}</span><span class="solo-lectores">${this.textoCuenta}:</span><span class="nombre-usuario">${this.usuario.split(/\s+/)[0]}</span>`
         : html`${iconoUser}${this.textoEntrar}`}
+    </button>`;
+  }
+
+  private avisosTpl() {
+    if (!this.conAvisos) return nothing;
+    const n = Math.max(0, Math.floor(this.avisos));
+    return html`<button
+      class="icono"
+      aria-label=${n > 0 ? `${this.textoAvisos}, ${n} sin leer` : this.textoAvisos}
+      @click=${this.alAvisos}
+    >
+      ${iconoBell}${n > 0 ? html`<span class="globo" aria-hidden="true">${n > 99 ? '99+' : n}</span>` : nothing}
     </button>`;
   }
 
@@ -741,6 +764,11 @@ export class LrCustomHeader extends LitElement {
   private alCuenta = () => {
     this.cerrarMenu();
     emitir(this, 'abrir-cuenta');
+  };
+
+  private alAvisos = () => {
+    this.cerrarMenu();
+    emitir(this, 'abrir-notificaciones');
   };
 
   private alCarrito = () => {

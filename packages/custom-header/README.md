@@ -1,8 +1,9 @@
 # @lit-roa/custom-header
 
 Encabezado de la tienda: logo, ligas con submenús o mega menú, buscador,
-cuenta y carrito. En pantallas angostas cambia a menú lateral, y puede
-quedarse pegado arriba y hacerse más bajo al hacer scroll.
+notificaciones, cuenta y carrito. En pantallas angostas cambia a menú lateral
+(ahí va la cuenta, para no llenar el encabezado de botones), y puede quedarse
+pegado arriba y hacerse más bajo al hacer scroll.
 
 Las ligas, el logo, la cuenta y el carrito no navegan solos: emiten eventos
 y el sitio decide qué hacer (ctrl/cmd + clic sí abre la liga en otra pestaña).
@@ -35,6 +36,7 @@ header.ligas = [
 header.addEventListener('navegar', (e) => router.navigateByUrl(e.detail.liga.href));
 header.addEventListener('abrir-carrito', () => abrirCarrito());
 header.addEventListener('abrir-cuenta', () => router.navigateByUrl('/cuenta'));
+header.addEventListener('abrir-notificaciones', () => router.navigateByUrl('/notificaciones'));
 header.addEventListener('buscar-texto', async (e) => (header.sugerencias = await buscar(e.detail.texto)));
 ```
 
@@ -48,6 +50,9 @@ Cada liga puede tener `hijos` (submenú sencillo) o `columnas` (mega menú, con
 | `ligas` | `LigaHeader[]` (JSON) | `[]` |
 | `piezas` | `number` (globito del carrito) | `0` |
 | `usuario` | `string` (vacío = "Entrar") | `''` |
+| `con-avisos` | `boolean` (muestra la campana; por ejemplo, solo con sesión) | `false` |
+| `avisos` | `number` (notificaciones sin leer, globito de la campana) | `0` |
+| `texto-avisos` | `string` | `'Notificaciones'` |
 | `texto-entrar` · `texto-cuenta` | `string` | `'Entrar'` · `'Mi cuenta y pedidos'` |
 | `sin-buscador` | `boolean` | `false` |
 | `sin-carrito` · `sin-cuenta` | `boolean` (oculta el carrito o la cuenta, p. ej. en una tienda que solo muestra catálogo) | `false` |
@@ -58,7 +63,7 @@ Cada liga puede tener `hijos` (submenú sencillo) o `columnas` (mega menú, con
 | `ocultar-al-bajar` | `boolean` (con `pegajoso`) | `false` |
 | `ancho-celular` | `number` (px; debajo usa la vista de celular) | `900` |
 
-Eventos: `navegar` con `{ liga }`, `abrir-carrito`, `abrir-cuenta`, y los del
+Eventos: `navegar` con `{ liga }`, `abrir-carrito`, `abrir-cuenta`, `abrir-notificaciones`, y los del
 buscador: `buscar-texto`, `buscar` y `elegir-sugerencia`.
 
 Métodos: `abrirMenu()` y `cerrarMenu()`.
