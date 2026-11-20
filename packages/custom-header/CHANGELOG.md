@@ -1,5 +1,11 @@
 # @lit-roa/custom-header
 
+## 0.4.0
+
+### Minor Changes
+
+- ac5df5e: Campana de notificaciones: atributos `con-avisos`, `avisos` (globito de sin leer) y `texto-avisos`, y evento `abrir-notificaciones`. En celular la cuenta ya no va en el encabezado: queda solo en el menú lateral (con las iniciales si hay sesión), y el encabezado muestra la campana y el carrito.
+
 ## 0.3.0
 
 ### Minor Changes
