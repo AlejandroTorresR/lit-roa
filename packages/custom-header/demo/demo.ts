@@ -36,7 +36,7 @@ document.querySelector('#sesion')!.addEventListener('click', () => (header.usuar
 document.querySelector('#agregar')!.addEventListener('click', () => header.piezas++);
 
 const registro = document.querySelector('#registro')!;
-for (const t of ['navegar', 'abrir-carrito', 'abrir-cuenta', 'buscar', 'elegir-sugerencia']) {
+for (const t of ['navegar', 'abrir-carrito', 'abrir-cuenta', 'abrir-notificaciones', 'buscar', 'elegir-sugerencia']) {
   header.addEventListener(t, (e) => {
     registro.textContent = `${t} ${JSON.stringify((e as CustomEvent).detail ?? {})}\n` + (registro.textContent === 'Eventos…' ? '' : registro.textContent);
   });
