@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/pantalla-carga",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Pantalla de carga de todo el sitio con el logo de la tienda.",
   "type": "module",
   "main": "./dist/index.js",
