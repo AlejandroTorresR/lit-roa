@@ -44,6 +44,7 @@ submenú sale "Ver todo …".
 | `logo` · `nombre` | `string` | `''` |
 | `href-inicio` | `string` | `'/'` |
 | `abierto` | `boolean` (se refleja) | `false` |
+| `desplegar-primero` | `boolean` (abre desde el inicio el primer submenú) | `false` |
 | `texto-ver-todo` | `string` | `'Ver todo'` |
 | `texto-menu` · `texto-cerrar` | `string` | `'Menú'` · `'Cerrar menú'` |
 
@@ -64,6 +65,7 @@ Slot: `pie` (abajo del menú; si está vacío no se muestra).
 | `--lr-menu-linea` (separadores) | `#f3f4f6` |
 | `--lr-menu-linea-pie` | `#e5e7eb` |
 | `--lr-menu-hover` (fondo al pasar el mouse) | `transparent` |
+| `--lr-menu-submenu-fondo` (fondo de un submenú abierto) | `transparent` |
 | `--lr-menu-cabecera-fondo` · `--lr-menu-cabecera-texto` | `--lr-header-fondo` · `--lr-header-texto` (o `#292929` · `#ffffff`) |
 | `--lr-menu-capa` (fondo detrás del menú) | `rgb(0 0 0 / 0.45)` |
 | `--lr-menu-ancho` | `min(86vw, 21rem)` |

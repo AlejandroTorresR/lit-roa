@@ -52,6 +52,7 @@ export class LrMenuLateral extends LitElement {
         --_m-linea: var(--lr-menu-linea, #f3f4f6);
         --_m-linea-pie: var(--lr-menu-linea-pie, #e5e7eb);
         --_m-hover: var(--lr-menu-hover, transparent);
+        --_m-submenu: var(--lr-menu-submenu-fondo, transparent);
       }
       button,
       a {
@@ -93,6 +94,29 @@ export class LrMenuLateral extends LitElement {
       }
       dialog::backdrop {
         background: var(--lr-menu-capa, rgb(0 0 0 / 0.45));
+        animation: aparecer 0.25s ease-out;
+      }
+      /* Al cerrar: el panel sale hacia la izquierda y el fondo se desvanece */
+      dialog.cerrando {
+        animation: salir 0.2s ease-in forwards;
+      }
+      dialog.cerrando::backdrop {
+        animation: desvanecer 0.2s ease-in forwards;
+      }
+      @keyframes salir {
+        to {
+          transform: translateX(-100%);
+        }
+      }
+      @keyframes aparecer {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes desvanecer {
+        to {
+          opacity: 0;
+        }
       }
       @keyframes entrar {
         from {
@@ -165,6 +189,7 @@ export class LrMenuLateral extends LitElement {
         margin: 0;
         padding: 0.25rem 0;
         list-style: none;
+        background: var(--_m-submenu);
       }
       .menu ul a {
         display: block;
@@ -189,7 +214,10 @@ export class LrMenuLateral extends LitElement {
         display: none;
       }
       @media (prefers-reduced-motion: reduce) {
-        dialog {
+        dialog,
+        dialog::backdrop,
+        dialog.cerrando,
+        dialog.cerrando::backdrop {
           animation: none;
         }
       }
@@ -214,6 +242,9 @@ export class LrMenuLateral extends LitElement {
   @property({ attribute: 'texto-menu' }) textoMenu = 'Menú';
   @property({ attribute: 'texto-cerrar' }) textoCerrar = 'Cerrar menú';
 
+  /** Despliega desde el inicio el primer submenú (la primera liga con hijos). */
+  @property({ type: Boolean, attribute: 'desplegar-primero' }) desplegarPrimero = false;
+
   /** Abierto o cerrado; también se controla con `abrir()` y `cerrar()`. */
   @property({ type: Boolean, reflect: true }) abierto = false;
 
@@ -221,6 +252,8 @@ export class LrMenuLateral extends LitElement {
   @state() private conPie = false;
 
   @query('dialog') private dialogo!: HTMLDialogElement;
+
+  private yaDesplego = false;
 
   /** Abre el menú. */
   abrir() {
@@ -237,18 +270,61 @@ export class LrMenuLateral extends LitElement {
     this.abiertas = new Set([...this.abiertas, ...indices]);
   }
 
-  override updated(cambios: Map<string, unknown>) {
-    if (!cambios.has('abierto') || !this.dialogo) return;
-    if (this.abierto && !this.dialogo.open) {
-      this.dialogo.showModal();
-      emitir(this, 'abrir');
-    } else if (!this.abierto && this.dialogo.open) {
-      this.dialogo.close();
+  override willUpdate(cambios: Map<string, unknown>) {
+    // Solo la primera vez que hay ligas: después respeta lo que la persona abrió o cerró
+    if (this.desplegarPrimero && !this.yaDesplego && (cambios.has('ligas') || cambios.has('desplegarPrimero'))) {
+      const i = this.ligas.findIndex((l) => l.hijos?.length);
+      if (i >= 0) {
+        this.abiertas = new Set([...this.abiertas, i]);
+        this.yaDesplego = true;
+      }
     }
   }
 
+  override updated(cambios: Map<string, unknown>) {
+    if (!cambios.has('abierto') || !this.dialogo) return;
+    if (this.abierto) {
+      // Si se vuelve a abrir mientras sale, se queda abierto
+      this.dialogo.classList.remove('cerrando');
+      if (!this.dialogo.open) {
+        this.dialogo.showModal();
+        emitir(this, 'abrir');
+      }
+    } else if (this.dialogo.open) {
+      this.cerrarConAnimacion();
+    }
+  }
+
+  /** Corre la animación de salida y después cierra el diálogo. */
+  private cerrarConAnimacion() {
+    const dialogo = this.dialogo;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      dialogo.close();
+      return;
+    }
+    dialogo.classList.add('cerrando');
+    let listo = false;
+    const terminar = (e?: AnimationEvent) => {
+      if (listo || (e && e.target !== dialogo)) return;
+      listo = true;
+      dialogo.removeEventListener('animationend', terminar);
+      if (!dialogo.classList.contains('cerrando')) return;
+      dialogo.classList.remove('cerrando');
+      dialogo.close();
+    };
+    dialogo.addEventListener('animationend', terminar);
+    // Respaldo por si la animación no corre (pestaña oculta, estilos cambiados)
+    setTimeout(() => terminar(), 400);
+  }
+
+  private alCancelar(e: Event) {
+    // Escape: cierra con la misma animación
+    e.preventDefault();
+    this.cerrar();
+  }
+
   override render() {
-    return html`<dialog part="panel" aria-label=${this.textoMenu} @click=${this.alClicDialogo} @close=${this.alCerrarDialogo}>
+    return html`<dialog part="panel" aria-label=${this.textoMenu} @click=${this.alClicDialogo} @cancel=${this.alCancelar} @close=${this.alCerrarDialogo}>
       <div class="cab" part="cabecera">
         ${this.logoTpl()}
         <button class="cerrar" aria-label=${this.textoCerrar} @click=${this.cerrar}>${iconoX}</button>
