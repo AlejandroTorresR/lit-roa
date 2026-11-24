@@ -25,6 +25,7 @@
   "dependencies": {
     "@lit-roa/base": "^0.7.0",
     "@lit-roa/buscador": "^0.1.4",
+    "@lit-roa/menu-lateral": "^0.1.0",
     "lit": "^3.3.3"
   },
   "license": "MIT",

@@ -63,10 +63,15 @@ Cada liga puede tener `hijos` (submenú sencillo) o `columnas` (mega menú, con
 | `ocultar-al-bajar` | `boolean` (con `pegajoso`) | `false` |
 | `ancho-celular` | `number` (px; debajo usa la vista de celular) | `900` |
 
-Eventos: `navegar` con `{ liga }`, `abrir-carrito`, `abrir-cuenta`, `abrir-notificaciones`, y los del
+Eventos: `navegar` con `{ liga }`, `abrir` y `cerrar` (del menú de celular), `abrir-carrito`, `abrir-cuenta`, `abrir-notificaciones`, y los del
 buscador: `buscar-texto`, `buscar` y `elegir-sugerencia`.
 
 Métodos: `abrirMenu()` y `cerrarMenu()`.
+
+El menú de celular es [`lr-menu-lateral`](../menu-lateral): sus colores se
+cambian con las variables `--lr-menu-*` (la cabecera toma `--lr-header-fondo` y
+`--lr-header-texto`). Si el sitio solo quiere el menú, sin el encabezado, puede
+usar `lr-menu-lateral` directamente.
 
 Slots: `anuncio` (arriba de todo), `carrito` (reemplaza el botón, por ejemplo
 con `<lr-mini-carrito>`) y `menu-pie` (abajo del menú de celular).

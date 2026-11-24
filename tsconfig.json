@@ -111,6 +111,9 @@
     },
     {
       "path": "packages/pantalla-carga"
+    },
+    {
+      "path": "packages/menu-lateral"
     }
   ]
 }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-menu-lateral</title>
+    <style>
+      body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; background: #f4f1ec; }
+      .controles { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      pre { margin: 0; padding: 0.75rem; background: #111827; color: #e5e7eb; border-radius: 8px; white-space: pre-wrap; font-size: 0.8125rem; }
+      /* Tema oscuro solo con variables */
+      .oscuro {
+        --lr-menu-fondo: #18181d;
+        --lr-menu-texto: #ffffff;
+        --lr-menu-texto-sub: #d1d5db;
+        --lr-menu-grupo: #9ca3af;
+        --lr-menu-linea: #ffffff14;
+        --lr-menu-linea-pie: #ffffff26;
+        --lr-menu-cabecera-fondo: #0f0f12;
+        --lr-menu-cabecera-texto: #ffffff;
+        --lr-menu-capa: rgb(0 0 0 / 0.6);
+      }
+      .pie-legal { display: flex; gap: 1rem; font-size: 0.85rem; }
+      .pie-legal a { color: inherit; opacity: 0.7; text-decoration: none; }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <div class="controles">
+      <button id="claro" type="button">Abrir (claro)</button>
+      <button id="oscuro" type="button">Abrir (oscuro)</button>
+    </div>
+    <pre id="registro">Eventos…</pre>
+    <lr-menu-lateral id="menu-claro" nombre="Café Roa" logo="./logo.svg"></lr-menu-lateral>
+    <lr-menu-lateral id="menu-oscuro" class="oscuro" nombre="Duelist" logo="./logo.svg">
+      <div slot="pie" class="pie-legal"><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a></div>
+    </lr-menu-lateral>
+  </body>
+</html>

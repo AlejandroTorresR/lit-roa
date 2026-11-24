@@ -7,10 +7,11 @@ import {
   iconoMenu2,
   iconoShoppingBag,
   iconoUser,
-  iconoX,
   tokens,
 } from '@lit-roa/base';
 import '@lit-roa/buscador';
+import '@lit-roa/menu-lateral';
+import type { LrMenuLateral, LigaMenu } from '@lit-roa/menu-lateral';
 import type { Sugerencia } from '@lit-roa/buscador';
 
 /** Campana (Tabler `bell`). */
@@ -357,95 +358,10 @@ export class LrCustomHeader extends LitElement {
         margin: 0;
       }
 
-      dialog {
-        position: fixed;
-        inset: 0 auto 0 0;
-        width: min(86vw, 21rem);
-        max-width: none;
-        height: 100%;
-        max-height: none;
-        margin: 0;
-        padding: 0;
-        border: 0;
-        background: #fff;
-        color: #111827;
-        display: flex;
-        flex-direction: column;
-        animation: entrar 0.25s ease-out;
-      }
-      dialog:not([open]) {
-        display: none;
-      }
-      dialog::backdrop {
-        background: rgb(0 0 0 / 0.45);
-      }
-      @keyframes entrar {
-        from {
-          transform: translateX(-100%);
-        }
-      }
-      .cab {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-        padding: 0.75rem 0.75rem 0.75rem 1.125rem;
-        /* Mismo fondo y texto que el encabezado, para que el logo se vea igual */
-        background: var(--_fondo);
-        color: var(--_texto);
-      }
-      .cab .logo {
-        flex: initial;
-      }
-      .cab .icono:hover {
-        background: color-mix(in srgb, currentColor 12%, transparent);
-      }
-      .menu {
-        flex: 1;
-        overflow-y: auto;
-        margin: 0;
-        padding: 0.25rem 0;
-        list-style: none;
-      }
-      .menu > li > a,
-      .menu > li > button {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-        padding: 0.875rem 1.125rem;
-        border-bottom: 1px solid #f3f4f6;
-        font-weight: 600;
-      }
-      .menu button svg {
-        transition: transform 0.2s;
-      }
-      .menu button[aria-expanded='true'] svg {
-        transform: rotate(180deg);
-      }
-      .menu ul {
-        margin: 0;
-        padding: 0.25rem 0;
-        list-style: none;
-      }
-      .menu ul a {
-        display: block;
-        padding: 0.6875rem 1.125rem 0.6875rem 2.125rem;
-        color: #374151;
-      }
-      .menu ul .grupo {
-        padding: 0.75rem 1.125rem 0.25rem 2.125rem;
-        font-size: 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #6b7280;
-      }
+      /* El menú de celular es lr-menu-lateral: su cabecera ya toma --lr-header-fondo y --lr-header-texto */
       .pie {
         display: grid;
         gap: 0.75rem;
-        padding: 1rem 1.125rem;
-        border-top: 1px solid #e5e7eb;
       }
       .boton-cuenta {
         display: flex;
@@ -460,8 +376,7 @@ export class LrCustomHeader extends LitElement {
       }
       @media (prefers-reduced-motion: reduce) {
         :host([pegajoso]),
-        .fila,
-        dialog {
+        .fila {
           transition: none;
           animation: none;
         }
@@ -529,10 +444,9 @@ export class LrCustomHeader extends LitElement {
 
   @state() private celular = false;
   @state() private abierta = -1;
-  @state() private abiertasMenu = new Set<number>();
   @state() private conAnuncio = false;
 
-  @query('dialog') private dialogo!: HTMLDialogElement;
+  @query('lr-menu-lateral') private menu?: LrMenuLateral;
 
   private observador?: ResizeObserver;
   private ultimoScroll = 0;
@@ -565,12 +479,12 @@ export class LrCustomHeader extends LitElement {
 
   /** Abre el menú de celular. */
   abrirMenu() {
-    this.dialogo?.showModal();
+    this.menu?.abrir();
   }
 
   /** Cierra el menú de celular y los submenús. */
   cerrarMenu() {
-    this.dialogo?.close();
+    this.menu?.cerrar();
     this.abierta = -1;
   }
 
@@ -598,17 +512,14 @@ export class LrCustomHeader extends LitElement {
         <div class="acciones">${this.avisosTpl()} ${this.carritoTpl()}</div>
       </div>
       ${this.sinBuscador ? nothing : html`<div class="barra-buscar">${this.buscadorTpl()}</div>`}
-      <dialog aria-label="Menú" @click=${this.alClicDialogo} @close=${() => (this.abierta = -1)}>
-        <div class="cab">
-          ${this.logoTpl()}
-          <button class="icono" aria-label="Cerrar menú" @click=${this.cerrarMenu}>${iconoX}</button>
-        </div>
-        <nav aria-label="Principal" style="display:contents">
-          <ul class="menu">
-            ${this.ligas.map((l, i) => this.ligaCelular(l, i))}
-          </ul>
-        </nav>
-        <div class="pie">
+      <lr-menu-lateral
+        .ligas=${this.ligasMenu()}
+        logo=${this.logo}
+        nombre=${this.nombre}
+        href-inicio=${this.hrefInicio}
+        @cerrar=${() => (this.abierta = -1)}
+      >
+        <div slot="pie" class="pie">
           <slot name="menu-pie"></slot>
           ${this.sinCuenta
             ? nothing
@@ -618,7 +529,7 @@ export class LrCustomHeader extends LitElement {
                   : html`${iconoUser} ${this.textoEntrar}`}
               </button>`}
         </div>
-      </dialog>`;
+      </lr-menu-lateral>`;
   }
 
   private logoTpl() {
@@ -713,36 +624,14 @@ export class LrCustomHeader extends LitElement {
     </div>`;
   }
 
-  private ligaCelular(liga: LigaHeader, i: number) {
-    const hijos: (LigaHeader | { grupo: string })[] = liga.columnas?.length
-      ? liga.columnas.flatMap((c) => [{ grupo: c.titulo }, ...c.ligas])
-      : (liga.hijos ?? []);
-    if (!hijos.length) {
-      return html`<li><a href=${liga.href || '#'} @click=${(e: MouseEvent) => this.alNavegar(e, liga)}>${liga.texto}</a></li>`;
-    }
-    const abierta = this.abiertasMenu.has(i);
-    return html`<li>
-      <button aria-expanded=${abierta} @click=${() => this.alternarMenu(i)}>${liga.texto} ${iconoChevronDown}</button>
-      ${abierta
-        ? html`<ul>
-            ${hijos.map((h) =>
-              'grupo' in h
-                ? html`<li class="grupo" aria-hidden="true">${h.grupo}</li>`
-                : html`<li><a href=${h.href || '#'} @click=${(e: MouseEvent) => this.alNavegar(e, h)}>${h.texto}</a></li>`,
-            )}
-            ${liga.href
-              ? html`<li><a href=${liga.href} @click=${(e: MouseEvent) => this.alNavegar(e, liga)}>Ver todo ${liga.texto.toLowerCase()}</a></li>`
-              : nothing}
-          </ul>`
-        : nothing}
-    </li>`;
-  }
-
-  private alternarMenu(i: number) {
-    const s = new Set(this.abiertasMenu);
-    if (s.has(i)) s.delete(i);
-    else s.add(i);
-    this.abiertasMenu = s;
+  /** Ligas para el menú de celular: el mega menú se aplana con sus títulos como grupos. */
+  private ligasMenu(): LigaMenu[] {
+    return this.ligas.map((l) => ({
+      texto: l.texto,
+      href: l.href,
+      id: l.id,
+      hijos: l.columnas?.length ? l.columnas.flatMap((c) => [{ grupo: c.titulo }, ...c.ligas]) : l.hijos,
+    }));
   }
 
   private iniciales() {
@@ -789,11 +678,6 @@ export class LrCustomHeader extends LitElement {
 
   private alCambiarAnuncio(e: Event) {
     this.conAnuncio = (e.target as HTMLSlotElement).assignedElements().length > 0;
-  }
-
-  private alClicDialogo(e: MouseEvent) {
-    // Clic en el fondo (fuera del panel) cierra el menú.
-    if (e.target === this.dialogo) this.cerrarMenu();
   }
 
   private alClicFuera = (e: MouseEvent) => {
