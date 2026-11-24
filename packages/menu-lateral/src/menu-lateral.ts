@@ -52,6 +52,7 @@ export class LrMenuLateral extends LitElement {
         --_m-linea: var(--lr-menu-linea, #f3f4f6);
         --_m-linea-pie: var(--lr-menu-linea-pie, #e5e7eb);
         --_m-hover: var(--lr-menu-hover, transparent);
+        --_m-submenu: var(--lr-menu-submenu-fondo, transparent);
       }
       button,
       a {
@@ -165,6 +166,7 @@ export class LrMenuLateral extends LitElement {
         margin: 0;
         padding: 0.25rem 0;
         list-style: none;
+        background: var(--_m-submenu);
       }
       .menu ul a {
         display: block;
@@ -214,6 +216,9 @@ export class LrMenuLateral extends LitElement {
   @property({ attribute: 'texto-menu' }) textoMenu = 'Menú';
   @property({ attribute: 'texto-cerrar' }) textoCerrar = 'Cerrar menú';
 
+  /** Despliega desde el inicio el primer submenú (la primera liga con hijos). */
+  @property({ type: Boolean, attribute: 'desplegar-primero' }) desplegarPrimero = false;
+
   /** Abierto o cerrado; también se controla con `abrir()` y `cerrar()`. */
   @property({ type: Boolean, reflect: true }) abierto = false;
 
@@ -221,6 +226,8 @@ export class LrMenuLateral extends LitElement {
   @state() private conPie = false;
 
   @query('dialog') private dialogo!: HTMLDialogElement;
+
+  private yaDesplego = false;
 
   /** Abre el menú. */
   abrir() {
@@ -235,6 +242,17 @@ export class LrMenuLateral extends LitElement {
   /** Abre los submenús indicados (por índice), por ejemplo para mostrar uno ya desplegado. */
   desplegar(...indices: number[]) {
     this.abiertas = new Set([...this.abiertas, ...indices]);
+  }
+
+  override willUpdate(cambios: Map<string, unknown>) {
+    // Solo la primera vez que hay ligas: después respeta lo que la persona abrió o cerró
+    if (this.desplegarPrimero && !this.yaDesplego && (cambios.has('ligas') || cambios.has('desplegarPrimero'))) {
+      const i = this.ligas.findIndex((l) => l.hijos?.length);
+      if (i >= 0) {
+        this.abiertas = new Set([...this.abiertas, i]);
+        this.yaDesplego = true;
+      }
+    }
   }
 
   override updated(cambios: Map<string, unknown>) {
