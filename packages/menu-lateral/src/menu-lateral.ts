@@ -94,6 +94,29 @@ export class LrMenuLateral extends LitElement {
       }
       dialog::backdrop {
         background: var(--lr-menu-capa, rgb(0 0 0 / 0.45));
+        animation: aparecer 0.25s ease-out;
+      }
+      /* Al cerrar: el panel sale hacia la izquierda y el fondo se desvanece */
+      dialog.cerrando {
+        animation: salir 0.2s ease-in forwards;
+      }
+      dialog.cerrando::backdrop {
+        animation: desvanecer 0.2s ease-in forwards;
+      }
+      @keyframes salir {
+        to {
+          transform: translateX(-100%);
+        }
+      }
+      @keyframes aparecer {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes desvanecer {
+        to {
+          opacity: 0;
+        }
       }
       @keyframes entrar {
         from {
@@ -191,7 +214,10 @@ export class LrMenuLateral extends LitElement {
         display: none;
       }
       @media (prefers-reduced-motion: reduce) {
-        dialog {
+        dialog,
+        dialog::backdrop,
+        dialog.cerrando,
+        dialog.cerrando::backdrop {
           animation: none;
         }
       }
@@ -257,16 +283,48 @@ export class LrMenuLateral extends LitElement {
 
   override updated(cambios: Map<string, unknown>) {
     if (!cambios.has('abierto') || !this.dialogo) return;
-    if (this.abierto && !this.dialogo.open) {
-      this.dialogo.showModal();
-      emitir(this, 'abrir');
-    } else if (!this.abierto && this.dialogo.open) {
-      this.dialogo.close();
+    if (this.abierto) {
+      // Si se vuelve a abrir mientras sale, se queda abierto
+      this.dialogo.classList.remove('cerrando');
+      if (!this.dialogo.open) {
+        this.dialogo.showModal();
+        emitir(this, 'abrir');
+      }
+    } else if (this.dialogo.open) {
+      this.cerrarConAnimacion();
     }
   }
 
+  /** Corre la animación de salida y después cierra el diálogo. */
+  private cerrarConAnimacion() {
+    const dialogo = this.dialogo;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      dialogo.close();
+      return;
+    }
+    dialogo.classList.add('cerrando');
+    let listo = false;
+    const terminar = (e?: AnimationEvent) => {
+      if (listo || (e && e.target !== dialogo)) return;
+      listo = true;
+      dialogo.removeEventListener('animationend', terminar);
+      if (!dialogo.classList.contains('cerrando')) return;
+      dialogo.classList.remove('cerrando');
+      dialogo.close();
+    };
+    dialogo.addEventListener('animationend', terminar);
+    // Respaldo por si la animación no corre (pestaña oculta, estilos cambiados)
+    setTimeout(() => terminar(), 400);
+  }
+
+  private alCancelar(e: Event) {
+    // Escape: cierra con la misma animación
+    e.preventDefault();
+    this.cerrar();
+  }
+
   override render() {
-    return html`<dialog part="panel" aria-label=${this.textoMenu} @click=${this.alClicDialogo} @close=${this.alCerrarDialogo}>
+    return html`<dialog part="panel" aria-label=${this.textoMenu} @click=${this.alClicDialogo} @cancel=${this.alCancelar} @close=${this.alCerrarDialogo}>
       <div class="cab" part="cabecera">
         ${this.logoTpl()}
         <button class="cerrar" aria-label=${this.textoCerrar} @click=${this.cerrar}>${iconoX}</button>
