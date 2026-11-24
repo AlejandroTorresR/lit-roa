@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/custom-header",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Encabezado de tienda con logo, menú, mega menú, buscador, cuenta, carrito y menú de celular.",
   "type": "module",
   "main": "./dist/index.js",
@@ -25,7 +25,7 @@
   "dependencies": {
     "@lit-roa/base": "^0.7.0",
     "@lit-roa/buscador": "^0.1.4",
-    "@lit-roa/menu-lateral": "^0.1.0",
+    "@lit-roa/menu-lateral": "^0.2.0",
     "lit": "^3.3.3"
   },
   "license": "MIT",
