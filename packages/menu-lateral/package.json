@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/menu-lateral",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Menú lateral (cajón) con logo, ligas en acordeón y pie libre; se abre como diálogo modal.",
   "type": "module",
   "main": "./dist/index.js",
