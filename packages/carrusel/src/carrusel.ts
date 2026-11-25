@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing, type PropertyValues } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
+import { keyed } from 'lit/directives/keyed.js';
 import EmblaCarousel, { type EmblaCarouselType, type EmblaOptionsType } from 'embla-carousel';
 import Fade from 'embla-carousel-fade';
 import { emitir, estilosBase, iconoChevronLeft, iconoChevronRight, iconoPlayerPause, iconoPlayerPlay, tokens } from '@lit-roa/base';
@@ -17,6 +18,12 @@ export interface DetalleCambioDiapositiva {
  *
  * Con `por-vista` mayor a 1 muestra varias a la vez (carrusel de productos);
  * acepta decimales (`1.2`) para que se asome la siguiente.
+ *
+ * Con `pestanas` la navegación es una barra encima de la parte de abajo con
+ * el título de cada diapositiva (`data-pestana` y `data-pestana-detalle`) y
+ * una barra de avance; en celular quedan solo las barritas.
+ * Las diapositivas reciben `--lr-carrusel-reserva-abajo` para dejar lugar a
+ * la navegación cuando va encima (`puntos-encima` o `pestanas`).
  *
  * @fires cambio-diapositiva - `detail`: `{ indice }`.
  * @slot - Las diapositivas.
@@ -62,6 +69,102 @@ export class LrCarrusel extends LitElement {
       /* Deja lugar a los puntos debajo del contenido de cada banner. */
       :host([puntos-encima]) ::slotted(*) {
         --lr-banner-relleno-abajo: 3.5rem;
+        --lr-carrusel-reserva-abajo: 3.5rem;
+      }
+      :host([pestanas]) ::slotted(*) {
+        --lr-carrusel-reserva-abajo: 4.75rem;
+      }
+      .pestanas {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(var(--_alto-ventana, 100%) - 4.25rem);
+        height: 4.25rem;
+        display: flex;
+        align-items: stretch;
+        border-top: 1px solid rgb(255 255 255 / 0.18);
+        background: var(--lr-carrusel-pestanas-fondo, rgb(8 10 25 / 0.35));
+        backdrop-filter: blur(6px);
+        border-radius: 0 0 var(--lr-carrusel-radio, var(--_radio)) var(--lr-carrusel-radio, var(--_radio));
+        color: #fff;
+        z-index: 1;
+      }
+      .pestanas .pausa {
+        color: #fff;
+        align-self: center;
+        margin: 0 0.25rem 0 0.75rem;
+        flex: none;
+      }
+      .pestana {
+        all: unset;
+        position: relative;
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0.75rem 1rem;
+        border-left: 1px solid rgb(255 255 255 / 0.12);
+        font-size: 0.875rem;
+        line-height: 1.3;
+        opacity: 0.7;
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+      .pestana:first-of-type {
+        border-left: 0;
+      }
+      .pestana:hover,
+      .pestana[aria-current='true'] {
+        opacity: 1;
+      }
+      .pestana small,
+      .pestana span {
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .pestana small {
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.8;
+      }
+      .pestana::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -1px;
+        height: 3px;
+        background: rgb(255 255 255 / 0.25);
+        opacity: 0;
+      }
+      .pestana[aria-current='true']::before {
+        opacity: 1;
+      }
+      .avance {
+        position: absolute;
+        left: 0;
+        top: -1px;
+        height: 3px;
+        width: 100%;
+        background: var(--lr-carrusel-avance, #facc15);
+        transform-origin: left;
+      }
+      :host([data-corriendo]) .avance {
+        animation: avance var(--_duracion, 6000ms) linear both;
+      }
+      @keyframes avance {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+      .pestana:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -4px;
       }
       .flecha {
         all: unset;
@@ -201,6 +304,44 @@ export class LrCarrusel extends LitElement {
         .flecha {
           display: none;
         }
+        :host([pestanas]) ::slotted(*) {
+          --lr-carrusel-reserva-abajo: 2.75rem;
+        }
+        .pestanas {
+          top: calc(var(--_alto-ventana, 100%) - 2.25rem);
+          height: 2.25rem;
+          gap: 0.375rem;
+          align-items: center;
+          padding: 0 1rem;
+          border: 0;
+          background: none;
+          backdrop-filter: none;
+        }
+        .pestanas .pausa {
+          margin: 0 0.25rem 0 -0.25rem;
+        }
+        .pestana {
+          height: 1.5rem;
+          padding: 0;
+          border: 0;
+          opacity: 1;
+        }
+        .pestana small,
+        .pestana span {
+          display: none;
+        }
+        .pestana::before,
+        .avance {
+          top: calc(50% - 1.5px);
+          border-radius: 3px;
+        }
+        .pestana::before {
+          opacity: 1;
+          background: rgb(255 255 255 / 0.35);
+        }
+        .pestana.vista::before {
+          background: #fff;
+        }
       }
     `,
   ];
@@ -233,6 +374,12 @@ export class LrCarrusel extends LitElement {
   /** Muestra miniaturas en lugar de puntos (toma `data-miniatura`, `imagen` o el primer `<img>` de cada diapositiva). */
   @property({ type: Boolean }) miniaturas = false;
 
+  /**
+   * Navegación con pestañas encima de la parte de abajo (título de cada diapositiva y barra de
+   * avance). Toma `data-pestana` y `data-pestana-detalle` de cada diapositiva.
+   */
+  @property({ type: Boolean, reflect: true }) pestanas = false;
+
   /** Desactiva arrastrar con el dedo o el mouse. */
   @property({ type: Boolean, reflect: true, attribute: 'sin-arrastre' })
   sinArrastre = false;
@@ -246,6 +393,8 @@ export class LrCarrusel extends LitElement {
   @state() private pausadoPorPersona = false;
   @state() private celular = false;
   @state() private lista: HTMLElement[] = [];
+  /** Cambia cada vez que se reinicia el temporizador, para reiniciar la barra de avance. */
+  @state() private ciclo = 0;
 
   @query('.ventana') private ventana!: HTMLElement;
   @query('.pista') private pista!: HTMLElement;
@@ -300,6 +449,7 @@ export class LrCarrusel extends LitElement {
     const vista = this.efecto === 'desvanecer' ? 1 : this.vistaActual();
     const autoplay = this.intervalo > 0 && this.paginas > 1 && !this.reducido();
     const conMiniaturas = this.miniaturas && this.lista.length > 1;
+    const conPestanas = this.pestanas && this.paginas > 1;
     return html`
       <section aria-roledescription="carrusel" aria-label=${this.etiqueta} style="--_por-vista: ${vista}">
         <div class="ventana" aria-live=${autoplay && !this.pausadoPorPersona ? 'off' : 'polite'}>
@@ -308,7 +458,8 @@ export class LrCarrusel extends LitElement {
           </div>
         </div>
         ${this.paginas > 1 ? this.flechas() : nothing}
-        ${this.paginas > 1 && (autoplay || !conMiniaturas)
+        ${conPestanas ? this.barraPestanas(autoplay) : nothing}
+        ${this.paginas > 1 && !conPestanas && (autoplay || !conMiniaturas)
           ? html`<div class="controles">
               ${autoplay
                 ? html`<button class="pausa" aria-label=${this.pausadoPorPersona ? 'Reanudar' : 'Pausar'} @click=${this.alternarPausa}>
@@ -345,6 +496,30 @@ export class LrCarrusel extends LitElement {
           <i></i>
         </button>`
       )}
+    </div>`;
+  }
+
+  private barraPestanas(autoplay: boolean) {
+    const actual = this.diapositivaDePagina(this.indice);
+    return html`<div class="pestanas" style="--_duracion: ${this.intervalo}ms">
+      ${autoplay
+        ? html`<button class="pausa" aria-label=${this.pausadoPorPersona ? 'Reanudar' : 'Pausar'} @click=${this.alternarPausa}>
+            ${this.pausadoPorPersona ? iconoPlayerPlay : iconoPlayerPause}
+          </button>`
+        : nothing}
+      ${this.lista.map((d, i) => {
+        const titulo = d.dataset.pestana || `${i + 1}`;
+        return html`<button
+          class="pestana ${i < actual ? 'vista' : ''}"
+          aria-label="Ir a ${i + 1} de ${this.lista.length}: ${titulo}"
+          aria-current=${i === actual}
+          @click=${() => this.irADiapositiva(i)}
+        >
+          ${d.dataset.pestanaDetalle ? html`<small>${d.dataset.pestanaDetalle}</small>` : nothing}
+          <span>${titulo}</span>
+          ${i === actual ? keyed(`${this.indice}-${this.ciclo}`, html`<i class="avance"></i>`) : nothing}
+        </button>`;
+      })}
     </div>`;
   }
 
@@ -494,6 +669,8 @@ export class LrCarrusel extends LitElement {
   private programar() {
     this.detener();
     if (!this.embla || !this.intervalo || this.encima || this.arrastrando || this.pausadoPorPersona || this.reducido() || this.paginas <= 1) return;
+    this.ciclo++;
+    this.toggleAttribute('data-corriendo', true);
     this.temporizador = setInterval(() => {
       if (this.embla?.canScrollNext()) this.embla.scrollNext();
       else this.embla?.scrollTo(0);
@@ -502,6 +679,7 @@ export class LrCarrusel extends LitElement {
 
   private detener() {
     clearInterval(this.temporizador);
+    this.removeAttribute('data-corriendo');
   }
 }
 

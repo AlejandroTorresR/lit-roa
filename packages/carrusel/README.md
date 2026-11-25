@@ -40,13 +40,18 @@ npm install @lit-roa/carrusel @lit-roa/banner
 | `alinear` | `'inicio' \| 'centro'` (dónde queda la activa) | `'inicio'` |
 | `por-pagina` | `boolean` (flechas y autoavance mueven una vista completa) | `false` |
 | `miniaturas` | `boolean` (miniaturas en lugar de puntos; usa `data-miniatura`, `imagen` o el primer `<img>`) | `false` |
+| `pestanas` | `boolean` (barra encima de la parte de abajo con el título de cada diapositiva, `data-pestana` y `data-pestana-detalle`, y barra de avance; en celular, barritas) | `false` |
 | `sin-arrastre` | `boolean` (no se arrastra con dedo ni mouse) | `false` |
 | `etiqueta` | `string` (nombre para lectores de pantalla) | `'Promociones'` |
 
 Método: `ir(indice)`. Evento: `cambio-diapositiva` con `{ indice }`.
 
 Estilos: `--lr-carrusel-espacio`, `--lr-carrusel-radio`, `--lr-carrusel-punto`,
-`--lr-carrusel-punto-activo`, `--lr-carrusel-miniatura` (tamaño, `4.5rem`).
+`--lr-carrusel-punto-activo`, `--lr-carrusel-miniatura` (tamaño, `4.5rem`),
+`--lr-carrusel-pestanas-fondo` y `--lr-carrusel-avance` (barra de avance, `#facc15`).
+
+Cuando la navegación va encima (`puntos-encima` o `pestanas`), cada diapositiva recibe
+`--lr-carrusel-reserva-abajo` con el espacio que debe dejar libre abajo.
 
 ## Desarrollo
 
