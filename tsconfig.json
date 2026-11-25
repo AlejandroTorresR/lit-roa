@@ -114,6 +114,9 @@
     },
     {
       "path": "packages/menu-lateral"
+    },
+    {
+      "path": "packages/hero"
     }
   ]
 }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · lr-hero</title>
+    <style>
+      body { margin: 0; padding: 2rem 1rem; font-family: Inter, system-ui, sans-serif; background: #f9fafb; color: #111827; --lr-color-primario: #7c3aed; }
+      main { max-width: 1160px; margin: 0 auto; display: grid; gap: 2.5rem; }
+      section { display: grid; gap: 0.75rem; }
+      h2 { margin: 0; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+      pre { margin: 0; padding: 0.75rem; background: #111827; color: #e5e7eb; border-radius: 8px; white-space: pre-wrap; font-size: 0.8125rem; }
+    </style>
+    <script type="module" src="./demo.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h2>Portada (por omisión)</h2>
+        <lr-hero class="ejemplo" disposicion="portada"></lr-hero>
+      </section>
+      <section>
+        <h2>Dividido</h2>
+        <lr-hero class="ejemplo" disposicion="dividido"></lr-hero>
+      </section>
+      <section>
+        <h2>Escaparate</h2>
+        <lr-hero class="ejemplo" disposicion="escaparate"></lr-hero>
+      </section>
+      <section>
+        <h2>Sin portada ni anuncios</h2>
+        <lr-hero id="sin-portada" titulo="Arena TCG" texto="Cartas sueltas, sobres y torneos cada semana."></lr-hero>
+      </section>
+      <pre id="registro">Eventos…</pre>
+    </main>
+  </body>
+</html>
