@@ -182,6 +182,15 @@ export class LrCustomHeader extends LitElement {
         border-radius: 12px;
         box-shadow: 0 18px 30px rgb(0 0 0 / 0.18);
       }
+      /* Puente invisible sobre el hueco: el mouse sigue dentro del <li> al bajar al submenú. */
+      .submenu::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 100%;
+        height: 0.75rem;
+      }
       .submenu a,
       .mega a {
         display: block;
@@ -450,6 +459,7 @@ export class LrCustomHeader extends LitElement {
 
   private observador?: ResizeObserver;
   private ultimoScroll = 0;
+  private cierre?: ReturnType<typeof setTimeout>;
 
   override connectedCallback() {
     super.connectedCallback();
@@ -466,6 +476,7 @@ export class LrCustomHeader extends LitElement {
     window.removeEventListener('scroll', this.alScroll);
     document.removeEventListener('click', this.alClicFuera);
     document.removeEventListener('keydown', this.alEscape);
+    clearTimeout(this.cierre);
   }
 
   override render() {
@@ -485,7 +496,7 @@ export class LrCustomHeader extends LitElement {
   /** Cierra el menú de celular y los submenús. */
   cerrarMenu() {
     this.menu?.cerrar();
-    this.abierta = -1;
+    this.cerrarSubmenu();
   }
 
   private vistaEscritorio() {
@@ -587,7 +598,7 @@ export class LrCustomHeader extends LitElement {
       return html`<li><a class="liga" href=${liga.href || '#'} @click=${(e: MouseEvent) => this.alNavegar(e, liga)}>${liga.texto}</a></li>`;
     }
     const abierta = this.abierta === i;
-    return html`<li @mouseenter=${() => (this.abierta = i)} @mouseleave=${() => this.alSalirLiga(i)}>
+    return html`<li @mouseenter=${() => this.abrirSubmenu(i)} @mouseleave=${() => this.alSalirLiga(i)}>
       <button class="liga" aria-expanded=${abierta} @click=${(e: MouseEvent) => this.alClicLiga(e, i)}>${liga.texto} ${iconoChevronDown}</button>
       ${abierta && !liga.columnas?.length
         ? html`<ul class="submenu">
@@ -600,7 +611,7 @@ export class LrCustomHeader extends LitElement {
   private megaTpl(liga: LigaHeader) {
     const promo = liga.promo;
     const indice = this.abierta;
-    return html`<div class="mega" @mouseenter=${() => (this.abierta = indice)} @mouseleave=${() => (this.abierta = -1)}>
+    return html`<div class="mega" @mouseenter=${() => this.abrirSubmenu(indice)} @mouseleave=${() => this.cerrarConRetraso()}>
       <div class="dentro ${promo ? 'con-promo' : ''}" style="--_columnas: ${liga.columnas!.length}">
         ${liga.columnas!.map(
           (c) => html`<div>
@@ -667,13 +678,29 @@ export class LrCustomHeader extends LitElement {
 
   private alClicLiga(evento: MouseEvent, i: number) {
     // Con mouse el hover ya lo abrió: el clic no debe cerrarlo. Con teclado (detail 0) alterna.
-    if (evento.detail === 0) this.abierta = this.abierta === i ? -1 : i;
-    else this.abierta = i;
+    if (evento.detail === 0) this.abierta === i ? this.cerrarSubmenu() : this.abrirSubmenu(i);
+    else this.abrirSubmenu(i);
   }
 
   private alSalirLiga(i: number) {
     // El mega menú vive fuera del <li>; se cierra cuando el mouse sale de él.
-    if (!this.ligas[i]?.columnas?.length) this.abierta = -1;
+    if (!this.ligas[i]?.columnas?.length) this.cerrarConRetraso();
+  }
+
+  private abrirSubmenu(i: number) {
+    clearTimeout(this.cierre);
+    this.abierta = i;
+  }
+
+  private cerrarSubmenu() {
+    clearTimeout(this.cierre);
+    this.abierta = -1;
+  }
+
+  /** Cierra tras un momento, para que el mouse pueda cruzar en diagonal o por un hueco sin perder el submenú. */
+  private cerrarConRetraso() {
+    clearTimeout(this.cierre);
+    this.cierre = setTimeout(() => (this.abierta = -1), 250);
   }
 
   private alCambiarAnuncio(e: Event) {
@@ -681,11 +708,11 @@ export class LrCustomHeader extends LitElement {
   }
 
   private alClicFuera = (e: MouseEvent) => {
-    if (this.abierta >= 0 && !e.composedPath().includes(this)) this.abierta = -1;
+    if (this.abierta >= 0 && !e.composedPath().includes(this)) this.cerrarSubmenu();
   };
 
   private alEscape = (e: KeyboardEvent) => {
-    if (e.key === 'Escape' && this.abierta >= 0) this.abierta = -1;
+    if (e.key === 'Escape' && this.abierta >= 0) this.cerrarSubmenu();
   };
 
   private alScroll = () => {
