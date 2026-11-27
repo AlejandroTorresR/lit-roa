@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/custom-footer",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Footer genérico y responsive con enlaces que lanzan eventos, redes sociales, contacto y métodos de pago.",
   "type": "module",
   "main": "./dist/index.js",
