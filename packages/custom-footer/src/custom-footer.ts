@@ -86,8 +86,13 @@ const metodosPago: Record<MetodoPago, { nombre: string; contenido: TemplateResul
   'mercado-pago': { nombre: 'Mercado Pago', contenido: html`<img src=${logoMercadoPago} alt="" />` },
 };
 
-/** Ancho (px) por debajo del cual el footer pasa a una columna con acordeones. */
-const ANCHO_ESTRECHO = 640;
+/**
+ * Ancho de la ventana (px) desde el cual el footer pasa a una columna con
+ * acordeones. Se mide con media query, como el CSS: incluye la barra de
+ * desplazamiento (medir el componente la restaba y el cambio llegaba ~15 px tarde).
+ */
+const ANCHO_ESTRECHO = 700;
+const CONSULTA_ESTRECHO = `(max-width: ${ANCHO_ESTRECHO}px)`;
 
 /**
  * Footer genérico y responsive.
@@ -149,7 +154,8 @@ export class LrCustomFooter extends LitElement {
 
       .rejilla {
         display: grid;
-        grid-template-columns: 1.5fr repeat(var(--_grupos, 3), 1fr) 1.3fr;
+        /* Contacto con mínimo fijo: un correo largo se parte en vez de ensanchar */
+        grid-template-columns: 1.5fr repeat(var(--_grupos, 3), 1fr) minmax(9rem, 1.3fr);
         gap: 2rem;
       }
 
@@ -252,6 +258,12 @@ export class LrCustomFooter extends LitElement {
         font-size: 1.125rem;
         margin-top: 1px;
       }
+      .dato > span,
+      .dato > a {
+        min-width: 0;
+        /* Correos y direcciones largas parten la línea en vez de desbordar */
+        overflow-wrap: anywhere;
+      }
       .dato a {
         text-decoration: none;
       }
@@ -328,7 +340,17 @@ export class LrCustomFooter extends LitElement {
         min-width: 94px;
       }
 
-      /* Celular o contenedor angosto */
+      /* Tableta: la marca ocupa su propia fila y deja espacio a las columnas */
+      @media (max-width: 960px) {
+        .rejilla {
+          grid-template-columns: repeat(var(--_grupos, 3), minmax(0, 1fr)) minmax(9rem, 1.3fr);
+        }
+        .marca {
+          grid-column: 1 / -1;
+        }
+      }
+
+      /* Celular */
       .estrecho .cont {
         padding: 2rem 1rem 0;
       }
@@ -336,7 +358,7 @@ export class LrCustomFooter extends LitElement {
         margin-bottom: 1.75rem;
       }
       .estrecho .rejilla {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0;
       }
       .estrecho .marca {
@@ -412,19 +434,21 @@ export class LrCustomFooter extends LitElement {
   @state() private abiertos = new Set<number>();
   @state() private conBoletin = false;
 
-  private observador?: ResizeObserver;
+  private consulta?: MediaQueryList;
+  private alCambiarAncho = () => {
+    this.estrecho = this.consulta?.matches ?? false;
+  };
 
   override connectedCallback() {
     super.connectedCallback();
-    this.observador = new ResizeObserver(([entrada]) => {
-      this.estrecho = entrada.contentRect.width < ANCHO_ESTRECHO;
-    });
-    this.observador.observe(this);
+    this.consulta = window.matchMedia(CONSULTA_ESTRECHO);
+    this.consulta.addEventListener('change', this.alCambiarAncho);
+    this.alCambiarAncho();
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
-    this.observador?.disconnect();
+    this.consulta?.removeEventListener('change', this.alCambiarAncho);
   }
 
   override render() {

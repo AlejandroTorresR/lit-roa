@@ -2,7 +2,7 @@
 
 Footer genérico y responsive: logo, descripción, redes sociales, grupos de
 enlaces, contacto, © con el año automático y logos de métodos de pago. En
-pantallas angostas (menos de 640 px de ancho del componente) pasa a una
+pantallas angostas (ventana de 700 px o menos, igual que una media query) pasa a una
 columna y cada grupo de enlaces se vuelve un acordeón.
 
 ```bash
