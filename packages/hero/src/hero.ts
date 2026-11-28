@@ -52,8 +52,12 @@ export type DisposicionHero = 'portada' | 'dividido' | 'escaparate';
  * - `escaparate`: la portada desenfocada, la imagen nítida en una tarjeta y
  *   pestañas con el título de cada diapositiva y barra de avance.
  *
+ * Con `ancho-completo` va de orilla a orilla (sin redondeo) y el contenido
+ * queda alineado con el ancho del sitio; se combina con cualquier disposición.
+ *
  * @fires clic-hero - Al tocar un botón. `detail`: `{ id, href }`. El sitio navega.
- * @cssprop --lr-hero-alto - Alto mínimo en escritorio (30rem).
+ * @cssprop --lr-hero-alto - Alto mínimo en escritorio (30rem; 34rem con `ancho-completo`).
+ * @cssprop --lr-hero-ancho-contenido - Ancho del contenido con `ancho-completo` (1160px).
  * @cssprop --lr-hero-alto-celular - Alto mínimo en celular (32rem).
  * @cssprop --lr-hero-acento - Color de la etiqueta de los anuncios (#facc15).
  */
@@ -322,6 +326,27 @@ export class LrHero extends LitElement {
         aspect-ratio: 3 / 2;
       }
 
+      /* ---- Ancho completo ---- */
+      :host([ancho-completo]) {
+        --_alto: var(--lr-hero-alto, 34rem);
+        --_lateral: max(0px, calc((100% - var(--lr-hero-ancho-contenido, 1160px)) / 2));
+      }
+      :host([ancho-completo]) .marco {
+        border-radius: 0;
+      }
+      :host([ancho-completo]) lr-carrusel {
+        --lr-carrusel-pestanas-relleno: var(--_lateral);
+      }
+      @media (min-width: 641px) {
+        /* El contenido se alinea con el ancho del sitio; el fondo llega a las orillas. */
+        :host([ancho-completo]) .diapositiva {
+          padding-inline: max(clamp(1.5rem, 5vw, 4rem), calc(var(--_lateral) + 1rem));
+        }
+        :host([ancho-completo][disposicion='dividido']) .diapositiva {
+          padding-inline: max(1.75rem, calc(var(--_lateral) + 1rem));
+        }
+      }
+
       @media (max-width: 640px) {
         :host {
           --_alto: var(--lr-hero-alto-celular, 32rem);
@@ -422,6 +447,12 @@ export class LrHero extends LitElement {
       }
     `,
   ];
+
+  /**
+   * A todo lo ancho de la pantalla, sin esquinas redondeadas; el contenido se
+   * alinea con `--lr-hero-ancho-contenido`. El sitio lo pone fuera de su contenedor.
+   */
+  @property({ type: Boolean, reflect: true, attribute: 'ancho-completo' }) anchoCompleto = false;
 
   @property({ reflect: true }) disposicion: DisposicionHero = 'portada';
 

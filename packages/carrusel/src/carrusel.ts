@@ -80,6 +80,7 @@ export class LrCarrusel extends LitElement {
         right: 0;
         top: calc(var(--_alto-ventana, 100%) - 4.25rem);
         height: 4.25rem;
+        padding-inline: var(--lr-carrusel-pestanas-relleno, 0);
         display: flex;
         align-items: stretch;
         border-top: 1px solid rgb(255 255 255 / 0.18);
