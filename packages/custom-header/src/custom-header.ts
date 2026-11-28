@@ -344,9 +344,11 @@ export class LrCustomHeader extends LitElement {
       :host([compacto]) .celular .fila {
         height: 3.25rem;
       }
+      /* El logo va pegado al botón del menú, no centrado */
       .celular .logo {
         flex: 1;
-        justify-content: center;
+        justify-content: flex-start;
+        margin-left: 0.25rem;
         font-size: 1.0625rem;
         min-width: 0;
       }
