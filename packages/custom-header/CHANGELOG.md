@@ -1,5 +1,11 @@
 # @lit-roa/custom-header
 
+## 0.5.3
+
+### Patch Changes
+
+- 57c60ed: Celular: el logo va pegado al botón del menú (a la izquierda) en lugar de centrado.
+
 ## 0.5.2
 
 ### Patch Changes

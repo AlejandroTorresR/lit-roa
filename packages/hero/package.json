@@ -1,6 +1,6 @@
 {
   "name": "@lit-roa/hero",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Carrusel principal de inicio: bienvenida fija, anuncios y la portada de la tienda de fondo, en tres disposiciones.",
   "type": "module",
   "main": "./dist/index.js",
@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@lit-roa/base": "^0.7.0",
-    "@lit-roa/carrusel": "^0.3.0",
+    "@lit-roa/carrusel": "^0.4.0",
     "lit": "^3.3.3"
   },
   "license": "MIT"
