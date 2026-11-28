@@ -43,6 +43,17 @@ import '@lit-roa/hero';
 | `dividido` | Texto en tarjeta blanca, portada y logo al lado | Texto en tarjeta blanca, imagen al lado; portada desenfocada de marco | Imagen arriba de la tarjeta |
 | `escaparate` | Centrada con logo | Imagen nítida en tarjeta; portada desenfocada; pestañas con barra de avance | Imagen chica arriba, barritas tipo historias |
 
+### A todo lo ancho
+
+Con `ancho-completo` (se combina con cualquier disposición) el hero va de orilla a orilla, sin
+esquinas redondeadas y un poco más alto (34rem). El texto, la imagen de los anuncios y las pestañas
+de `escaparate` quedan alineados con el ancho del sitio (`--lr-hero-ancho-contenido`, 1160px); las
+flechas van en las orillas. El sitio debe ponerlo fuera de su contenedor centrado.
+
+```html
+<lr-hero ancho-completo disposicion="portada" …></lr-hero>
+```
+
 ## Propiedades
 
 | Propiedad | Atributo | Tipo | Por omisión |
@@ -54,6 +65,7 @@ import '@lit-roa/hero';
 | `botones` | — | `BotonHero[]` (`{ texto, href, variante? }`, máximo 2) | `[]` |
 | `anuncios` | — | `AnuncioHero[]` (`{ id?, titulo, texto?, antetitulo?, etiqueta?, imagen?, imagenCelular?, imagenAlt?, boton?, href? }`) | `[]` |
 | `intervalo` | `intervalo` | `number` (ms; `0` no avanza solo) | `7000` |
+| `anchoCompleto` | `ancho-completo` | `boolean` | `false` |
 | `ocultarImagenCelular` | `ocultar-imagen-celular` | `boolean` | `false` |
 | `etiqueta` | `etiqueta` | `string` (nombre accesible) | `'Inicio'` |
 
@@ -63,6 +75,7 @@ import '@lit-roa/hero';
 
 ## Variables CSS
 
-- `--lr-hero-alto` (30rem) y `--lr-hero-alto-celular` (32rem): alto mínimo.
+- `--lr-hero-ancho-contenido` (1160px): ancho del contenido con `ancho-completo`.
+- `--lr-hero-alto` (30rem; 34rem con `ancho-completo`) y `--lr-hero-alto-celular` (32rem): alto mínimo.
 - `--lr-hero-acento` (#facc15): etiqueta de los anuncios, antetítulo y barra de avance de las pestañas (esta con `--lr-carrusel-avance`).
 - Toma el color principal y el redondeo de `--lr-color-primario` y `--lr-radio`.

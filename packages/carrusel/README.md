@@ -48,7 +48,7 @@ Método: `ir(indice)`. Evento: `cambio-diapositiva` con `{ indice }`.
 
 Estilos: `--lr-carrusel-espacio`, `--lr-carrusel-radio`, `--lr-carrusel-punto`,
 `--lr-carrusel-punto-activo`, `--lr-carrusel-miniatura` (tamaño, `4.5rem`),
-`--lr-carrusel-pestanas-fondo` y `--lr-carrusel-avance` (barra de avance, `#facc15`).
+`--lr-carrusel-pestanas-fondo`, `--lr-carrusel-pestanas-relleno` (margen a los lados de la barra en escritorio, `0`) y `--lr-carrusel-avance` (barra de avance, `#facc15`).
 
 Cuando la navegación va encima (`puntos-encima` o `pestanas`), cada diapositiva recibe
 `--lr-carrusel-reserva-abajo` con el espacio que debe dejar libre abajo.
