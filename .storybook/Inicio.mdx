@@ -1,0 +1,50 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Inicio" />
+
+# lit-roa
+
+Catálogo de los componentes web de **lit-roa** (hechos con [Lit](https://lit.dev)) para los sitios de los comercios.
+Cada componente es un paquete npm independiente: aquí ves la versión publicada más reciente, sus variantes y todo lo que se puede configurar.
+
+## Cómo leer cada componente
+
+- **Docs**: cómo instalarlo, para qué sirve, sus variantes y la tabla con propiedades, eventos, slots y variables CSS.
+- **Interactivo**: cambia las propiedades desde el panel **Controls** y ve el resultado al momento. **Show code** da el HTML para copiar.
+- **Actions**: muestra los eventos que lanza el componente al usarlo (clics, cambios, búsquedas…).
+- En la barra de arriba, **Color** y **Esquinas** prueban el tema con las mismas variables que usa un sitio.
+
+## Usarlo en un sitio
+
+```bash
+npm i @lit-roa/boton
+```
+
+```ts
+import '@lit-roa/boton';
+```
+
+```html
+<lr-boton variante="contorno">Ver detalles</lr-boton>
+```
+
+## Tema del sitio
+
+Todos los componentes toman estas variables; el sitio las define en su CSS global (por ejemplo en `:root`):
+
+| Variable | Por omisión | Para qué |
+| --- | --- | --- |
+| `--lr-color-primario` | `#1d4ed8` | Botones, ligas y acentos |
+| `--lr-color-sobre-primario` | `#ffffff` | Texto encima del primario |
+| `--lr-color-texto` | `#111827` | Texto principal |
+| `--lr-color-texto-suave` | `#6b7280` | Texto secundario |
+| `--lr-color-fondo` | `#ffffff` | Fondo de tarjetas y paneles |
+| `--lr-color-borde` | `#e5e7eb` | Bordes |
+| `--lr-radio` | `0.75rem` | Redondeo de esquinas |
+| `--lr-espacio` | `1rem` | Espaciado base |
+| `--lr-fuente` | `system-ui, sans-serif` | Tipografía |
+| `--lr-sombra` | `0 1px 3px rgb(0 0 0 / 0.1)` | Sombra de tarjetas |
+
+Cada componente tiene además sus propias variables `--lr-…` (sección **Variables CSS** de su página).
+
+[Código en GitHub](https://github.com/AlejandroTorresR/lit-roa) · [Paquetes en npm](https://www.npmjs.com/org/lit-roa)
