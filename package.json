@@ -12,14 +12,22 @@
     "iconos": "node scripts/iconos.mjs",
     "cambio": "changeset",
     "versionar": "changeset version && npm install --package-lock-only",
-    "publicar": "npm run build && changeset publish"
+    "publicar": "npm run build && changeset publish",
+    "manifiesto": "cem analyze",
+    "catalogo": "npm run manifiesto && storybook dev -p 6006",
+    "catalogo:build": "npm run manifiesto && storybook build -o storybook-static"
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.7",
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@storybook/addon-docs": "^10.6.10",
+    "@storybook/web-components-vite": "^10.6.10",
+    "storybook": "^10.6.10",
     "typescript": "^5.9.3",
     "vite": "^8.3.5"
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "customElements": "custom-elements.json"
 }

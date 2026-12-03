@@ -11,6 +11,7 @@ packages/
   tarjeta-producto/   @lit-roa/tarjeta-producto: <lr-tarjeta-producto>
     src/              código del componente (lo que se publica)
     demo/             página para probarlo de forma aislada
+    stories/          sus variantes en el catálogo (Storybook)
 scripts/
   nuevo-componente.mjs
 ```
@@ -33,6 +34,30 @@ npm run dev -w @lit-roa/tarjeta-producto
 
 El demo usa el código fuente de `base` y de los demás componentes del repo,
 así que si cambias un token en `base` lo ves al momento, sin compilar nada.
+
+## Catálogo de componentes (Storybook)
+
+Todos los componentes, con sus variantes, controles para cambiar sus
+propiedades en vivo y la tabla de propiedades, eventos, slots y variables CSS,
+en una sola página:
+
+**https://alejandrotorresr.github.io/lit-roa/**
+
+Se vuelve a publicar solo en cada push a `main` (también al publicar versiones
+en npm), así que siempre muestra la última versión. Para verlo en local:
+
+```bash
+npm run catalogo          # http://localhost:6006
+npm run catalogo:build    # lo compila en storybook-static/
+```
+
+- Las historias de cada componente viven en `packages/<nombre>/stories/` (no se
+  publican en npm). Usan el código fuente, como los demos.
+- La documentación sale del JSDoc del código: `npm run manifiesto` genera
+  `custom-elements.json` (propiedades, `@fires`, `@slot`, `@cssprop` y las
+  variables `--lr-…` que usa cada componente).
+- Para que un componente nuevo salga en el catálogo, agrega sus variantes en su
+  archivo de historias (`npm run nuevo` ya crea uno de ejemplo).
 
 ## Crear un componente
 

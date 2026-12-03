@@ -14,3 +14,16 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+
+  catalogo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run manifiesto
+      - run: npx tsc -p .storybook/tsconfig.json
+      - run: npx storybook build -o storybook-static

@@ -117,6 +117,30 @@ declare global {
 `,
   'demo/demo.ts': `import '${paquete}';
 `,
+  [`stories/${nombre}.stories.ts`]: `import type { Meta, StoryObj } from '@storybook/web-components-vite';
+import { html } from 'lit';
+import '${paquete}';
+import paquete from '../package.json';
+import { docsDe } from '../../../.storybook/manifiesto';
+
+// TODO: elige la sección del catálogo (Básicos, Formularios, Catálogo, Carrito y pedidos,
+// Navegación, Portada y promociones, Avisos y ventanas) y agrega una historia por variante.
+const meta: Meta = {
+  title: 'Básicos/${nombre}',
+  id: '${nombre}',
+  component: '${etiqueta}',
+  parameters: docsDe(paquete, '${etiqueta}'),
+  args: { titulo: '${etiqueta}' },
+};
+export default meta;
+type Historia = StoryObj;
+
+export const Interactivo: Historia = {};
+
+export const Variantes: Historia = {
+  render: () => html\`<div class="fila"><${etiqueta}></${etiqueta}></div>\`,
+};
+`,
   'README.md': `# ${paquete}
 
 TODO: describe el componente.
@@ -160,6 +184,7 @@ Siguientes pasos:
   npm install
   npm run dev -w ${paquete}
 
+Agrega sus variantes en packages/${nombre}/stories/ para que salgan en el catálogo.
 Al hacer merge a main se publica ${paquete}@0.1.0 en npm.
 Para cambios posteriores: npm run cambio
 `);

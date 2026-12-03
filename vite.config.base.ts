@@ -11,7 +11,7 @@ const carpetaPaquetes = resolve(raiz, 'packages');
  * así el demo de un componente usa los cambios de `base` u otros
  * componentes al momento, sin compilarlos antes.
  */
-function aliasDelMonorepo(): Record<string, string> {
+export function aliasDelMonorepo(): Record<string, string> {
   const alias: Record<string, string> = {};
   for (const carpeta of readdirSync(carpetaPaquetes)) {
     const archivoPaquete = resolve(carpetaPaquetes, carpeta, 'package.json');
