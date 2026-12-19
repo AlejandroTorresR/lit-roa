@@ -14,6 +14,8 @@ export interface DetalleAgregar {
  * @fires agregar-al-carrito - Al tocar el botón. `detail`: `{ id, cantidad }`.
  * @slot etiqueta - Contenido sobre la imagen, por ejemplo "Nuevo" u "Oferta". Acepta varias.
  * @cssprop --lr-tarjeta-proporcion - Proporción de la imagen (por omisión `1`; servicios usan `4 / 3`).
+ * @cssprop --lr-tarjeta-ajuste - Cómo llena la foto su espacio: `cover` (recorta, por omisión) o `contain` (completa).
+ * @cssprop --lr-tarjeta-fondo-imagen - Fondo detrás de la foto (por omisión el color de borde).
  */
 @customElement('lr-tarjeta-producto')
 export class LrTarjetaProducto extends LitElement {
@@ -58,12 +60,14 @@ export class LrTarjetaProducto extends LitElement {
       .imagen {
         position: relative;
         aspect-ratio: var(--lr-tarjeta-proporcion, 1);
-        background: var(--_color-borde);
+        /* Sin esto, una foto más alta que la proporción estira la tarjeta. */
+        overflow: hidden;
+        background: var(--lr-tarjeta-fondo-imagen, var(--_color-borde));
       }
       .imagen img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: var(--lr-tarjeta-ajuste, cover);
         display: block;
       }
       .etiquetas {
