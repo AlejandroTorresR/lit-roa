@@ -59,6 +59,8 @@ import '@lit-roa/tarjeta-producto';
 | Variable | Uso |
 | --- | --- |
 | `--lr-tarjeta-proporcion` | Proporción de la imagen (por omisión `1`; para servicios, `4 / 3`) |
+| `--lr-tarjeta-ajuste` | Cómo llena la foto su espacio: `cover` (recorta, por omisión) o `contain` (se ve completa) |
+| `--lr-tarjeta-fondo-imagen` | Fondo detrás de la foto (por omisión, el color de borde) |
 
 ```html
 <!-- Servicio o evento -->
