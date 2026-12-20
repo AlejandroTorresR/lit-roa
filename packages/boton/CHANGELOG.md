@@ -1,5 +1,11 @@
 # @lit-roa/boton
 
+## 0.2.0
+
+### Minor Changes
+
+- 0bfbe9a: Enter en un campo del formulario lo envía con `lr-boton tipo="submit"` (como un botón nativo); acepta `disabled` además de `deshabilitado` (para `[disabled]` de Angular) y respeta `<fieldset disabled>`; nuevas variantes `enlace` (liga subrayada) y `contorno-peligro`.
+
 ## 0.1.6
 
 ### Patch Changes
