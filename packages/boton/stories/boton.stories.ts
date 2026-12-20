@@ -23,7 +23,9 @@ export const Variantes: Historia = {
     <lr-boton variante="contorno">Ver detalles</lr-boton>
     <lr-boton variante="texto">Cancelar</lr-boton>
     <lr-boton variante="peligro">Eliminar</lr-boton>
-  </div>`,
+    <lr-boton variante="contorno-peligro">Archivar</lr-boton>
+  </div>
+  <p>Texto con una <lr-boton variante="enlace">liga dentro</lr-boton> del párrafo.</p>`,
 };
 
 export const TamanosYEstados: Historia = {
@@ -42,6 +44,7 @@ export const Formulario: Historia = {
   name: 'Bloque y enviar formulario',
   render: () => html`<form @submit=${(e: Event) => e.preventDefault()} style="max-width: 420px">
     <input name="correo" value="hola@cafelaroa.mx" style="padding:.6rem;margin-bottom:.75rem;width:100%;box-sizing:border-box" />
+    <input name="nombre" placeholder="Enter también envía" style="padding:.6rem;margin-bottom:.75rem;width:100%;box-sizing:border-box" />
     <lr-boton tipo="submit" bloque tamano="grande">Enviar formulario</lr-boton>
   </form>`,
 };
