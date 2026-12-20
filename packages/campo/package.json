@@ -28,6 +28,6 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@lit-roa/boton": "^0.1.6"
+    "@lit-roa/boton": "^0.2.0"
   }
 }

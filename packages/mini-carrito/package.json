@@ -28,7 +28,7 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@lit-roa/boton": "^0.1.6",
+    "@lit-roa/boton": "^0.2.0",
     "@lit-roa/linea-carrito": "^0.1.5"
   }
 }
